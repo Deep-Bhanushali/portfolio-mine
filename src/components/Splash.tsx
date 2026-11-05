@@ -1,59 +1,82 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-const bootLines = [
-'[ OK ] Initializing neural runtime...',
-'[ OK ] Loading model weights: db_v2.6.bin',
-'[ OK ] Establishing connection to /portfolio',
-'[ OK ] Calibrating display @ 60Hz',
-'[ OK ] System ready.'];
 
 export function Splash() {
-  const [lineIndex, setLineIndex] = useState(0);
-  const [done, setDone] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
+
   useEffect(() => {
-    if (lineIndex < bootLines.length) {
-      const t = setTimeout(() => setLineIndex((i) => i + 1), 220);
-      return () => clearTimeout(t);
+    // If user prefers reduced motion, dismiss immediately
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsLoaded(true);
+      return;
     }
-    const t = setTimeout(() => setDone(true), 500);
-    return () => clearTimeout(t);
-  }, [lineIndex]);
+
+    const startTime = performance.now();
+    const duration = 750; // smooth 750ms calibration sequence
+
+    let animId: number;
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const ratio = Math.min(elapsed / duration, 1);
+      // Ease-out curve
+      const eased = 1 - Math.pow(1 - ratio, 2);
+      const currentPercent = Math.round(eased * 100);
+      setProgress(currentPercent);
+
+      if (ratio < 1) {
+        animId = requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => setIsLoaded(true), 150);
+      }
+    };
+
+    animId = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(animId);
+  }, []);
+
   return (
     <AnimatePresence>
-      {!done &&
-      <motion.div
-        className="fixed inset-0 z-[99999] bg-void flex items-center justify-center"
-        exit={{
-          opacity: 0,
-          transition: {
-            duration: 0.4
-          }
-        }}>
-        
-          <div className="w-full max-w-2xl px-8 font-mono text-sm">
-            <div className="text-cyber mb-4 text-glow">DB://SYSTEM_BOOT</div>
-            {bootLines.slice(0, lineIndex).map((line, i) =>
-          <motion.div
-            key={i}
-            initial={{
-              opacity: 0,
-              x: -10
-            }}
-            animate={{
-              opacity: 1,
-              x: 0
-            }}
-            className={i === lineIndex - 1 ? 'text-cyber' : 'text-mute'}>
-            
-                {line}
-              </motion.div>
-          )}
-            {lineIndex < bootLines.length &&
-          <span className="inline-block w-2 h-4 bg-cyber animate-blink ml-1 align-middle" />
-          }
+      {!isLoaded && (
+        <motion.div
+          key="system-loader"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="fixed inset-0 z-[500] bg-paper flex items-center justify-center p-6"
+          role="status"
+          aria-live="polite"
+          aria-label="Loading portfolio"
+        >
+          <div className="w-full max-w-sm ticks border border-rule bg-paper-2 p-6 space-y-4">
+            <div className="flex items-center justify-between text-xs text-muted">
+              <span className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+                <span className="text-ink font-normal">Deep Bhanushali</span>
+              </span>
+              <span className="num text-ink-2">{progress}<span className="u">%</span></span>
+            </div>
+
+            {/* Hairline Progress Track */}
+            <div className="h-[2px] w-full bg-rule/60 overflow-hidden relative" aria-hidden="true">
+              <div
+                className="h-full bg-accent transition-transform duration-75 ease-out"
+                style={{
+                  width: '100%',
+                  transform: `translateX(${progress - 100}%)`
+                }}
+              />
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] text-muted">
+              <span>Initializing spatial telemetry</span>
+              <span className="num">UTM-43N</span>
+            </div>
           </div>
         </motion.div>
-      }
-    </AnimatePresence>);
-
+      )}
+    </AnimatePresence>
+  );
 }

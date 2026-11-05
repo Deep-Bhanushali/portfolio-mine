@@ -1,0 +1,29 @@
+[
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "page",
+    "shape": "Feature Ledger",
+    "theme": "vantage",
+    "axes": "dark/grotesk-sans/chromatic-lime",
+    "hero": "Stage",
+    "nav": "edge-aligned",
+    "footer": "mast",
+    "imagery": "none",
+    "photos": [],
+    "entry": "/",
+    "fingerprint": "vantage-feature-ledger-deep-bhanushali",
+    "sections": [
+      "Hero",
+      "Feature Ledger",
+      "Experience",
+      "Projects",
+      "Contact"
+    ],
+    "signature": "LiDAR reality capture 3D point cloud with live sweep",
+    "waived": [],
+    "prompt": "Deep Bhanushali engineer portfolio embedded AI robotics software",
+    "timestamp": "2026-11-05T06:03:00.000Z"
+  }
+]
+

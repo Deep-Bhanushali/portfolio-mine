@@ -9,50 +9,43 @@ import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
 import { Marquee } from './components/Marquee';
 import { ParticleField } from './components/ParticleField';
+
 export function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
     restDelta: 0.001
   });
+
   return (
-    <div className="relative bg-void min-h-screen selection:bg-cyber selection:text-void">
+    <div className="relative bg-paper text-ink min-h-screen">
       {/* Background layers */}
       <ParticleField />
-      <div className="vignette" />
-      <div className="crt" />
-
-      {/* Boot splash */}
       <Splash />
 
-      {/* Scroll progress */}
+      {/* Reading Progress Indicator */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-px bg-cyber origin-left z-[100]"
-        style={{
-          scaleX,
-          boxShadow: '0 0 6px rgba(52, 232, 220, 0.55)'
-        }} />
-      
+        className="fixed top-0 left-0 right-0 h-[2px] bg-accent origin-left z-[300]"
+        style={{ scaleX }}
+        aria-hidden="true"
+      />
 
+      {/* Primary Navigation */}
       <Nav />
 
+      {/* Main Content Flow */}
       <main className="relative z-10">
         <Hero />
         <Marquee
-          text="AVAILABLE FOR HIRE / OPEN TO OPPORTUNITIES / LET'S BUILD"
-          speed={45} />
-        
+          text="Artificial Intelligence · Embedded Systems · Real-Time Architectures"
+          variant="primary"
+        />
         <Bento />
-        <Marquee
-          text="CURRENTLY COMPILING: EMBEDDED AI / ROBOTICS / AUTOMATIONS"
-          speed={35}
-          variant="secondary" />
-        
         <Experience />
         <Projects />
         <Contact />
       </main>
-    </div>);
-
+    </div>
+  );
 }

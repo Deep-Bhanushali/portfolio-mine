@@ -25,7 +25,8 @@ export function MagneticLink({
   });
   const handleMouse = (e: React.MouseEvent) => {
     const { clientX, clientY } = e;
-    const { height, width, left, top } = ref.current!.getBoundingClientRect();
+    if (!ref.current) return;
+    const { height, width, left, top } = ref.current.getBoundingClientRect();
     setPos({
       x: (clientX - (left + width / 2)) * 0.15,
       y: (clientY - (top + height / 2)) * 0.15

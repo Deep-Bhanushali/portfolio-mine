@@ -1,42 +1,39 @@
-
+/** @type {import('tailwindcss').Config} */
 export default {
   content: [
-  './index.html',
-  './src/**/*.{js,ts,jsx,tsx}'
-],
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}'
+  ],
   theme: {
     extend: {
       colors: {
-        void: "#050510",
-        panel: "#0a0a18",
-        panel2: "#101025",
-        line: "#2b2d52",
-        mute: "#9aa0c3",
-        text: "#eceeff",
-        cyber: "#34e8dc",
-        cyberd: "#17b8b0",
-        signal: "#ff3366",
-        warn: "#ffb800",
+        paper: "var(--color-paper)",
+        "paper-2": "var(--color-paper-2)",
+        "paper-3": "var(--color-paper-3)",
+        ink: "var(--color-ink)",
+        "ink-2": "var(--color-ink-2)",
+        muted: "var(--color-muted)",
+        rule: "var(--color-rule)",
+        "rule-2": "var(--color-rule-2)",
+        accent: "var(--color-accent)",
+        "accent-hi": "var(--color-accent-hi)",
+        "accent-ink": "var(--color-accent-ink)",
+        focus: "var(--color-focus)",
+        slot: "var(--color-slot)",
+        error: "var(--color-error)",
+        success: "var(--color-success)",
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-        display: ['"Space Grotesk"', 'sans-serif'],
+        display: ['"Geologica"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['"Geologica"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
-      animation: {
-        'blink': 'blink 1s step-end infinite',
-        'scan': 'scan 8s linear infinite',
-        'pulse-slow': 'pulse 4s ease-in-out infinite',
+      borderRadius: {
+        card: "var(--radius-card)",
+        pill: "var(--radius-pill)",
       },
-      keyframes: {
-        blink: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
-        },
-        scan: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' },
-        }
+      spacing: {
+        gutter: "var(--gutter)",
       }
     },
   },

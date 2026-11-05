@@ -43,7 +43,7 @@ Percentage: 83.0
 
 ## MERN Stack Developer, EnactOn Technologies Pvt Ltd
 
-_Internship_ | 06/2025 - Current
+_Junior Software Engineer_ | 06/2025 - Current
 
 - Built and maintained full-stack applications using MongoDB, Express.js, React.js, and Node.js. Developed responsive UIs with React and Tailwind CSS, using custom hooks for state management.
 - Implemented secure APIs, authentication with JWT and bcrypt, and database performance improvements.

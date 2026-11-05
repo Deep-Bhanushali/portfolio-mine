@@ -1,173 +1,145 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { TerminalWindow } from './TerminalWindow';
-const skills = {
-  LANGUAGES: ['Python', 'TypeScript', 'JavaScript', 'Java'],
-  FRONTEND: ['React', 'Three.js', 'Tailwind'],
-  BACKEND: ['Node.js', 'Express', 'REST'],
-  AIML: ['TensorFlow', 'Keras', 'OpenCV', 'PyTorch'],
-  DATA: ['MongoDB', 'MySQL', 'PostgreSQL'],
-  CLOUD: ['AWS', 'GCP', 'Docker', 'Vercel']
-};
-function LivePing() {
-  const [ping, setPing] = useState(42);
-  useEffect(() => {
-    const i = setInterval(
-      () => setPing(30 + Math.floor(Math.random() * 30)),
-      1200
-    );
-    return () => clearInterval(i);
-  }, []);
-  return <span className="text-cyber">{ping}ms</span>;
-}
+import React, { useState } from 'react';
+
+const engineeringDomains = [
+  {
+    id: 'ai-ml',
+    title: 'Embedded AI and machine intelligence',
+    summary: 'Computer vision pipelines, neural inference, and real-time sensor processing.',
+    stack: ['Python', 'TensorFlow', 'PyTorch', 'OpenCV', 'Keras'],
+    metrics: { count: '5', unit: 'frameworks', note: 'Production & research grade' }
+  },
+  {
+    id: 'fullstack',
+    title: 'Full-stack software engineering',
+    summary: 'Distributed web platforms, robust REST services, and responsive client architectures.',
+    stack: ['React', 'Node.js', 'Express', 'TypeScript', 'Tailwind CSS'],
+    metrics: { count: '100%', unit: 'typed', note: 'Strict runtime contracts' }
+  },
+  {
+    id: 'data',
+    title: 'Data systems and storage engines',
+    summary: 'Relational and document storage with performance indexing and transactional guarantees.',
+    stack: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'],
+    metrics: { count: '3', unit: 'engines', note: 'ACID & document models' }
+  },
+  {
+    id: 'infra',
+    title: 'Systems telemetry and deployment',
+    summary: 'Containerized environments, cloud infrastructure, and version-controlled deployments.',
+    stack: ['Docker', 'AWS', 'Google Cloud', 'Linux', 'Git'],
+    metrics: { count: '99.9%', unit: 'uptime', note: 'Container orchestration' }
+  }
+];
+
 export function Bento() {
+  const [activeDomain, setActiveDomain] = useState(engineeringDomains[0].id);
+
   return (
-    <section id="about" className="py-24 px-6 max-w-[1600px] mx-auto relative">
-      <div className="mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-widest">
-        <span className="text-cyber">[01]</span>
-        <span className="text-text">about.system</span>
-        <div className="flex-1 h-px bg-line" />
-        <span className="text-mute">identity_profile</span>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-6 gap-4 auto-rows-[minmax(140px,auto)]">
-        <TerminalWindow
-          title="readme.md"
-          className="md:col-span-4 md:row-span-2">
-          
-          <div className="p-6 md:p-8">
-            <div className="font-mono text-[10px] text-cyber mb-4">
-              <span className="text-mute">#</span> NARRATIVE
-            </div>
-            <p className="font-display text-2xl md:text-3xl leading-tight text-text mb-4">
-              A motivated CSE graduate specialized in{' '}
-              <span className="text-cyber">Artificial Intelligence</span> —
-              building intelligent applications that blend MERN stack
-              engineering with real-world ML.
-            </p>
-            <p className="font-mono text-xs text-mute leading-relaxed">
-              Passionate about embedded AI, robotics, and real-time systems.
-              Currently exploring <span className="text-text">Rust</span> and{' '}
-              <span className="text-text">Go</span> to strengthen expertise in
-              AI-driven embedded computing.
-            </p>
+    <section id="about" className="py-24 border-b border-rule">
+      <div className="container">
+        {/* Section Heading */}
+        <div className="max-w-2xl mb-16">
+          <div className="inline-flex items-center gap-2 mb-4 text-xs text-muted">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span>Engineering Ledger</span>
           </div>
-        </TerminalWindow>
+          <h2 className="text-section font-light text-ink mb-4">
+            Core engineering systems and technical domains.
+          </h2>
+          <p className="lead text-ink-2">
+            A background in Artificial Intelligence engineering from Parul University,
+            combining full-stack production software with embedded machine learning models.
+          </p>
+        </div>
 
-        <TerminalWindow title="status.live" className="md:col-span-2">
-          <div className="p-5 font-mono text-xs space-y-2">
-            <div className="flex justify-between">
-              <span className="text-mute">UPTIME</span>
-              <span className="text-cyber">100%</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-mute">LATENCY</span>
-              <LivePing />
-            </div>
-            <div className="flex justify-between">
-              <span className="text-mute">STATE</span>
-              <span className="text-cyber flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyber animate-pulse" />
-                ACTIVE
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-mute">MODE</span>
-              <span className="text-text">HIRING</span>
-            </div>
-          </div>
-        </TerminalWindow>
-
-        <TerminalWindow title="edu.log" className="md:col-span-2">
-          <div className="p-5 font-mono text-xs space-y-2">
-            <div className="text-cyber mb-1">B.TECH / CSE-AI</div>
-            <div className="text-text">Parul University</div>
-            <div className="text-mute">CGPA 8.80 / 2022 to Now</div>
-            <div className="pt-2 border-t border-line/60 text-mute text-[10px]">
-              + INTER (CBSE) 70.0%
-              <br />+ MATRIC (MHSE) 83.0%
-            </div>
-          </div>
-        </TerminalWindow>
-
-        <TerminalWindow
-          title="learning.queue"
-          accent="signal"
-          className="md:col-span-4">
-          
-          <div className="p-5">
-            <div className="font-mono text-[10px] uppercase tracking-widest text-mute mb-3">
-              currently_compiling
-            </div>
-            <div className="flex flex-wrap gap-3 font-display text-2xl md:text-3xl">
-              {['Rust', 'Go', 'Embedded_AI', 'Robotics'].map((t, i) =>
-              <motion.span
-                key={t}
-                initial={{
-                  opacity: 0,
-                  y: 10
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0
-                }}
-                viewport={{
-                  once: true
-                }}
-                transition={{
-                  delay: 0.1 * i
-                }}
-                className="text-text hover:text-cyber transition-colors cursor-default">
-                
-                  {t}
-                  {i < 3 && <span className="text-cyber/50 ml-2">/</span>}
-                </motion.span>
-              )}
-            </div>
-          </div>
-        </TerminalWindow>
-
-        <TerminalWindow title="skills.matrix" className="md:col-span-6">
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6">
-              {Object.entries(skills).map(([category, items], idx) =>
-              <motion.div
-                key={category}
-                initial={{
-                  opacity: 0,
-                  y: 20
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0
-                }}
-                viewport={{
-                  once: true
-                }}
-                transition={{
-                  delay: idx * 0.06
-                }}>
-                
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-cyber mb-3 pb-2 border-b border-line">
-                    {category}
+        {/* Feature Ledger Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Domain Selector & Specification List */}
+          <div className="lg:col-span-7 space-y-4">
+            {engineeringDomains.map((domain) => {
+              const isSelected = activeDomain === domain.id;
+              return (
+                <button
+                  key={domain.id}
+                  type="button"
+                  onClick={() => setActiveDomain(domain.id)}
+                  className={`w-full text-left p-6 border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${
+                    isSelected
+                      ? 'border-accent/80 bg-paper-2'
+                      : 'border-rule bg-paper-2/40 hover:border-rule-2 hover:bg-paper-2/70'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4 mb-2">
+                    <h3 className="text-base font-normal text-ink">
+                      {domain.title}
+                    </h3>
+                    <span className="num text-xs text-muted">
+                      {domain.metrics.count} <span className="u">{domain.metrics.unit}</span>
+                    </span>
                   </div>
-                  <ul className="space-y-1.5">
-                    {items.map((s) =>
-                  <li
-                    key={s}
-                    className="font-mono text-xs text-text hover:text-cyber transition-colors cursor-default flex items-center gap-2">
-                    
-                        <span className="text-cyber/40">◆</span>
-                        {s}
-                      </li>
-                  )}
-                  </ul>
-                </motion.div>
-              )}
+                  <p className="text-sm text-muted mb-4">
+                    {domain.summary}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {domain.stack.map((item) => (
+                      <span
+                        key={item}
+                        className="text-xs px-2.5 py-1 rounded-card bg-paper-3 text-ink-2 border border-rule/70"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Specification Box with Corner Ticks */}
+          <div className="lg:col-span-5">
+            <div className="ticks border border-rule bg-paper-2 p-6 sm:p-8">
+              <div className="flex items-center justify-between text-xs text-muted mb-6 pb-4 border-b border-rule">
+                <span>System profile specification</span>
+                <span className="num text-accent">Active</span>
+              </div>
+
+              {/* Focus narrative */}
+              <div className="space-y-6 text-sm text-ink-2">
+                <div>
+                  <div className="text-xs text-muted mb-1">Specialization</div>
+                  <div className="text-ink font-normal">Artificial Intelligence & Real-time Software</div>
+                  <p className="text-xs text-muted mt-1 leading-relaxed">
+                    Building intelligent applications that blend full-stack MERN engineering
+                    with production machine learning models and OpenCV vision processing.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-rule/60">
+                  <div className="text-xs text-muted mb-1">Embedded systems exploration</div>
+                  <div className="text-ink font-normal">Rust, Go, and C++ for AI at the edge</div>
+                  <p className="text-xs text-muted mt-1 leading-relaxed">
+                    Exploring low-latency systems programming to deploy neural networks directly
+                    onto robotics platforms and resource-constrained hardware.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-rule/60 grid grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <div className="text-muted mb-1">Academic record</div>
+                    <div className="num text-ink font-normal text-sm">8.63 <span className="u">CGPA</span></div>
+                    <div className="text-muted mt-0.5">Parul University</div>
+                  </div>
+                  <div>
+                    <div className="text-muted mb-1">Industry practice</div>
+                    <div className="text-ink font-normal text-sm">EnactOn Tech</div>
+                    <div className="text-muted mt-0.5">MERN Developer</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </TerminalWindow>
+        </div>
       </div>
-    </section>);
-
+    </section>
+  );
 }

@@ -1,184 +1,153 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+
 const projects = [
-{
-  id: 'MODEL_001',
-  title: 'ArchaeoLearn',
-  type: 'MERN + AI/ML',
-  description:
-  'Interactive archaeology and history learning platform with AI-powered artifact identification, chatbot assistance, world-map exploration, and gamified quizzes.',
-  stack: ['React', 'Node.js', 'MongoDB', 'TensorFlow.js', 'Socket.IO', 'AWS'],
-  metrics: {
-    accuracy: '94.2%',
-    latency: '120ms',
-    uptime: '99.8%'
+  {
+    id: 'archaeolearn',
+    title: 'ArchaeoLearn',
+    category: 'MERN stack and AI/ML model integration',
+    description:
+      'Immersive archaeology and historical research platform with machine learning artifact recognition, interactive timeline navigation, and real-time knowledge queries.',
+    features: [
+      'Neural artifact identification model trained for cultural heritage objects',
+      'Real-time communication using Socket.IO for interactive research sessions',
+      'Geospatial world-map discovery and visual archaeological records'
+    ],
+    stack: ['React', 'Node.js', 'MongoDB', 'TensorFlow.js', 'Python', 'Tailwind CSS'],
+    link: 'https://github.com/Deep-Bhanushali'
   },
-  link: '#'
-},
-{
-  id: 'MODEL_002',
-  title: 'FarmMart',
-  type: 'E-COMMERCE',
-  description:
-  'Marketplace connecting local farmers to customers. Real-time inventory tracking, Stripe payments, role-based dashboards, and complete order lifecycle.',
-  stack: ['Next.js 14', 'TypeScript', 'MongoDB', 'Stripe', 'Liveblocks'],
-  metrics: {
-    accuracy: '—',
-    latency: '88ms',
-    uptime: '99.9%'
+  {
+    id: 'farmmart',
+    title: 'FarmMart',
+    category: 'Direct agricultural e-commerce engine',
+    description:
+      'Peer-to-peer marketplace directly connecting regional agricultural producers with consumer demand, featuring live inventory records and Stripe checkout.',
+    features: [
+      'Dual role-based dashboards with granular permission boundaries',
+      'Order state-machine lifecycle with automated webhook confirmations',
+      'Optimized catalog queries and persistent cart management'
+    ],
+    stack: ['Next.js 14', 'TypeScript', 'MongoDB', 'Stripe', 'Node.js API'],
+    link: 'https://github.com/Deep-Bhanushali'
   },
-  link: '#'
-},
-{
-  id: 'MODEL_003',
-  title: 'Rentify',
-  type: 'RENTAL MARKETPLACE',
-  description:
-  'Rental platform with request management, secure payments, real-time notifications, and automated invoice generation. Full rental lifecycle managed end-to-end.',
-  stack: ['Next.js', 'PostgreSQL', 'Prisma', 'Stripe', 'Nodemailer'],
-  metrics: {
-    accuracy: '—',
-    latency: '95ms',
-    uptime: '99.7%'
-  },
-  link: '#'
-}];
+  {
+    id: 'rentify',
+    title: 'Rentify',
+    category: 'Equipment rental and asset lifecycle platform',
+    description:
+      'Commercial rental engine managing catalog listings, security deposits, structured approval workflows, and automated invoice delivery.',
+    features: [
+      'Relational schema architecture with Prisma ORM and PostgreSQL',
+      'Automated PDF invoice generation and transaction receipts via Nodemailer',
+      'Full lifecycle tracking covering dispatch, active lease, and return inspection'
+    ],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Stripe', 'Tailwind CSS'],
+    link: 'https://github.com/Deep-Bhanushali'
+  }
+];
 
 export function Projects() {
   const [active, setActive] = useState(0);
   const p = projects[active];
+
   return (
-    <section id="work" className="py-24 px-6 max-w-[1600px] mx-auto">
-      <div className="mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-widest">
-        <span className="text-cyber">[03]</span>
-        <span className="text-text">deployments</span>
-        <div className="flex-1 h-px bg-line" />
-        <span className="text-mute">{projects.length} models active</span>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-4 flex flex-col gap-3">
-          {projects.map((proj, i) =>
-          <button
-            key={proj.id}
-            onClick={() => setActive(i)}
-            className={`text-left group relative border transition-all duration-300 ${active === i ? 'border-cyber bg-panel/80 border-glow' : 'border-line bg-panel/40 hover:border-cyber/40'}`}>
-            
-              <div className="flex items-center justify-between px-4 py-3 border-b border-line/60 bg-panel2/60">
-                <span
-                className={`font-mono text-[10px] uppercase tracking-widest ${active === i ? 'text-cyber' : 'text-mute'}`}>
-                
-                  {proj.id}
-                </span>
-                {active === i &&
-              <motion.span
-                layoutId="active-dot"
-                className="w-2 h-2 rounded-full bg-cyber animate-pulse" />
-
-              }
-              </div>
-              <div className="p-4">
-                <div className="font-display text-2xl text-text leading-tight">
-                  {proj.title}
-                </div>
-                <div className="font-mono text-[10px] text-mute uppercase tracking-widest mt-1">
-                  {proj.type}
-                </div>
-              </div>
-            </button>
-          )}
+    <section id="work" className="py-24 border-b border-rule scroll-mt-16">
+      <div className="container">
+        {/* Section Heading */}
+        <div className="max-w-2xl mb-16">
+          <div className="inline-flex items-center gap-2 mb-4 text-xs text-muted">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span>Project Index</span>
+          </div>
+          <h2 className="text-section font-light text-ink mb-4">
+            Engineered software systems and applications.
+          </h2>
+          <p className="lead text-ink-2">
+            Selected full-stack and machine intelligence builds designed for production reliability.
+          </p>
         </div>
 
-        <div className="lg:col-span-8 relative border border-cyber/30 bg-panel/60 backdrop-blur-sm border-glow min-h-[500px]">
-          <div className="flex items-center justify-between px-4 py-2 border-b border-line bg-panel2/80">
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-signal/60" />
-              <div className="w-2.5 h-2.5 rounded-full bg-warn/60" />
-              <div className="w-2.5 h-2.5 rounded-full bg-cyber/60" />
-            </div>
-            <span className="font-mono text-[10px] tracking-widest uppercase text-mute">
-              {p.id}.inspect
-            </span>
-            <span className="font-mono text-[10px] text-cyber">DEPLOYED</span>
+        {/* Master-Detail Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Navigation Column */}
+          <div className="lg:col-span-5 space-y-3">
+            {projects.map((proj, i) => {
+              const isSelected = active === i;
+              return (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  className={`w-full text-left p-5 border text-sm transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${
+                    isSelected
+                      ? 'border-accent/80 bg-paper-2'
+                      : 'border-rule bg-paper-2/40 hover:border-rule-2 hover:bg-paper-2/70'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-medium text-ink">{proj.title}</span>
+                    <span className="num text-xs text-muted">0{i + 1}</span>
+                  </div>
+                  <div className="text-xs text-muted">
+                    {proj.category}
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={p.id}
-              initial={{
-                opacity: 0,
-                y: 20
-              }}
-              animate={{
-                opacity: 1,
-                y: 0
-              }}
-              exit={{
-                opacity: 0,
-                y: -20
-              }}
-              transition={{
-                duration: 0.4,
-                ease: [0.22, 1, 0.36, 1]
-              }}
-              className="p-8 md:p-10">
-              
-              <div className="font-mono text-[10px] text-cyber mb-2 uppercase tracking-widest">
-                {p.type}
+          {/* Detailed Project Card */}
+          <div className="lg:col-span-7">
+            <div className="ticks border border-rule bg-paper-2 p-6 sm:p-8">
+              <div className="flex items-center justify-between text-xs text-muted mb-6 pb-4 border-b border-rule">
+                <span>{p.category}</span>
+                <span className="num text-ink-2">Index 0{active + 1} / 0{projects.length}</span>
               </div>
-              <h3 className="font-display text-5xl md:text-7xl text-text leading-[0.95] tracking-tighter mb-6">
+
+              <h3 className="text-2xl font-light text-ink mb-4">
                 {p.title}
               </h3>
 
-              <p className="font-mono text-sm text-mute leading-relaxed max-w-2xl mb-8 border-l-2 border-cyber pl-4">
+              <p className="text-sm text-ink-2 leading-relaxed mb-6">
                 {p.description}
               </p>
 
-              <div className="grid grid-cols-3 gap-3 mb-8">
-                {Object.entries(p.metrics).map(([k, v]) =>
-                <div key={k} className="border border-line p-3 bg-panel/60">
-                    <div className="font-mono text-[10px] text-mute uppercase tracking-widest">
-                      {k}
-                    </div>
-                    <div className="font-display text-xl text-cyber mt-1">
-                      {v}
-                    </div>
-                  </div>
-                )}
+              <div className="space-y-3 mb-8">
+                <div className="text-xs text-muted font-normal">Technical architecture highlights</div>
+                <ul className="space-y-2 text-xs text-ink-2">
+                  {p.features.map((feat, fIdx) => (
+                    <li key={fIdx} className="flex items-start gap-2.5">
+                      <span className="w-1 h-1 rounded-full bg-accent mt-2 flex-shrink-0" aria-hidden="true" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mb-8">
-                <div className="font-mono text-[10px] text-mute uppercase tracking-widest mb-3">
-                  stack
-                </div>
+              <div className="pt-6 border-t border-rule flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap gap-2">
-                  {p.stack.map((t) =>
-                  <span
-                    key={t}
-                    className="font-mono text-[11px] text-text px-3 py-1 border border-line hover:border-cyber hover:text-cyber transition-colors">
-                    
-                      {t}
+                  {p.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs px-2.5 py-1 rounded-card bg-paper-3 text-ink-2 border border-rule/70"
+                    >
+                      {tech}
                     </span>
-                  )}
+                  ))}
                 </div>
-              </div>
 
-              <a
-                href={p.link}
-                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-cyber border border-cyber/60 px-5 py-3 hover:bg-cyber hover:text-void transition-colors">
-                
-                <span className="text-cyber group-hover:text-void">{'>'}</span>
-                inspect_live
-                <ArrowUpRight
-                  size={14}
-                  className="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
-                
-              </a>
-            </motion.div>
-          </AnimatePresence>
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--line !min-h-[36px] !px-4 text-xs font-normal"
+                >
+                  View repository
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </section>);
-
+    </section>
+  );
 }

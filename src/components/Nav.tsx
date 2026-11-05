@@ -1,61 +1,62 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+
+const navItems = ['about', 'work', 'exp', 'contact'];
+
 export function Nav() {
   const [time, setTime] = useState('');
+
   useEffect(() => {
     const update = () => {
       const d = new Date();
       setTime(
-        d.toLocaleTimeString('en-US', {
-          hour12: false
+        d.toLocaleTimeString('en-GB', {
+          hour12: false,
+          timeZone: 'UTC'
         })
       );
     };
     update();
-    const i = setInterval(update, 1000);
-    return () => clearInterval(i);
+    const interval = setInterval(update, 1000);
+    return () => clearInterval(interval);
   }, []);
-  return (
-    <motion.header
-      initial={{
-        y: -100
-      }}
-      animate={{
-        y: 0
-      }}
-      transition={{
-        delay: 1.5,
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1]
-      }}
-      className="fixed top-0 left-0 w-full z-50 border-b border-line bg-void/80 backdrop-blur-md">
-      
-      <div className="max-w-[1600px] mx-auto flex items-center justify-between px-6 py-3 font-mono text-xs uppercase tracking-widest">
-        <div className="flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-cyber animate-pulse" />
-          <span className="text-cyber text-glow">DEEP_B.SYS</span>
-          <span className="text-mute hidden md:inline">v2.6.0</span>
-        </div>
 
-        <nav className="hidden md:flex items-center gap-1">
-          {['ABOUT', 'WORK', 'EXP', 'CONTACT'].map((item, i) =>
-          <a
-            key={item}
-            href={`#${item.toLowerCase()}`}
-            className="group relative px-3 py-1.5 text-mute hover:text-cyber transition-colors">
-            
-              <span className="text-cyber/40 mr-1">0{i + 1}</span>
-              {item}
-              <span className="absolute bottom-0 left-3 right-3 h-px bg-cyber scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+  return (
+    <header className="fixed top-0 left-0 w-full z-[200] border-b border-rule bg-paper">
+      <div className="container flex items-center justify-between h-16">
+        {/* Wordmark */}
+        <a
+          href="#top"
+          className="flex items-center gap-3 text-sm font-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+        >
+          <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+          <span className="font-display font-medium text-ink">Deep Bhanushali</span>
+          <span className="hidden sm:inline text-xs text-muted">Vadodara, IN</span>
+        </a>
+
+        {/* Section Navigation */}
+        <nav aria-label="Main" className="hidden md:flex items-center gap-6 text-sm text-muted">
+          {navItems.map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              className="hover:text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+            >
+              {item === 'exp' ? 'Experience' : item === 'work' ? 'Projects' : item.charAt(0).toUpperCase() + item.slice(1)}
             </a>
-          )}
+          ))}
         </nav>
 
-        <div className="flex items-center gap-4 text-mute">
-          <span className="hidden md:inline">{time} UTC</span>
-          <span className="w-2 h-2 rounded-full bg-cyber" />
+        {/* Right coordinates and CTA */}
+        <div className="flex items-center gap-4 text-xs">
+          <span className="hidden lg:inline num text-muted">{time || '00:00:00'} <span className="u">UTC</span></span>
+          <a
+            href="#contact"
+            className="btn btn--line !min-h-[36px] !px-4 text-xs font-normal"
+          >
+            Get in touch
+          </a>
         </div>
       </div>
-    </motion.header>);
-
+    </header>
+  );
 }

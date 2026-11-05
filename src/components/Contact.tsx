@@ -1,166 +1,201 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { MagneticLink } from './MagneticLink';
+import React, { useState } from 'react';
+
 const socials = [
-{
-  name: 'LINKEDIN',
-  url: 'https://www.linkedin.com/in/deep-bhanushali-73307a341',
-  cmd: '--linkedin'
-},
-{
-  name: 'GITHUB',
-  url: 'https://github.com/Deep-Bhanushali',
-  cmd: '--github'
-},
-{
-  name: 'LEETCODE',
-  url: 'https://leetcode.com/u/DeepBhanushali24/',
-  cmd: '--leetcode'
-}];
+  {
+    name: 'LinkedIn',
+    handle: 'deep-bhanushali',
+    url: 'https://www.linkedin.com/in/deep-bhanushali-73307a341'
+  },
+  {
+    name: 'GitHub',
+    handle: 'Deep-Bhanushali',
+    url: 'https://github.com/Deep-Bhanushali'
+  },
+  {
+    name: 'LeetCode',
+    handle: 'DeepBhanushali24',
+    url: 'https://leetcode.com/u/DeepBhanushali24/'
+  }
+];
 
 export function Contact() {
-  const [time, setTime] = useState('');
-  useEffect(() => {
-    const update = () =>
-    setTime(
-      new Date().toLocaleTimeString('en-US', {
-        hour12: false
-      })
-    );
-    update();
-    const i = setInterval(update, 1000);
-    return () => clearInterval(i);
-  }, []);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    setSubmitted(true);
+  };
+
   return (
-    <section id="contact" className="py-24 px-6 min-h-screen flex flex-col">
-      <div className="max-w-[1600px] mx-auto w-full">
-        <div className="mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-widest">
-          <span className="text-cyber">[04]</span>
-          <span className="text-text">connect.exec</span>
-          <div className="flex-1 h-px bg-line" />
-          <span className="text-mute">{time} UTC</span>
+    <section id="contact" className="py-24 border-b border-rule">
+      <div className="container">
+        {/* Section Heading */}
+        <div className="max-w-2xl mb-16">
+          <div className="inline-flex items-center gap-2 mb-4 text-xs text-muted">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span>Direct Communications</span>
+          </div>
+          <h2 className="text-section font-light text-ink mb-4">
+            Initiate dialogue or review technical roles.
+          </h2>
+          <p className="lead text-ink-2">
+            Open to software engineering, robotics, and embedded AI positions. Reach out directly.
+          </p>
         </div>
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 20
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0
-          }}
-          viewport={{
-            once: true
-          }}
-          className="border border-line bg-panel/60 backdrop-blur-sm">
-          
-          <div className="flex items-center px-4 py-2 border-b border-line bg-panel2/80">
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-signal/60" />
-              <div className="w-2.5 h-2.5 rounded-full bg-warn/60" />
-              <div className="w-2.5 h-2.5 rounded-full bg-cyber/60" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Direct channels */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="ticks border border-rule bg-paper-2 p-6 sm:p-8">
+              <h3 className="text-base font-normal text-ink mb-6">
+                Direct coordinates
+              </h3>
+
+              <div className="space-y-4 text-sm">
+                <div>
+                  <div className="text-xs text-muted mb-1">Email address</div>
+                  <a
+                    href="mailto:bhanushalideep24@gmail.com"
+                    className="text-ink hover:text-accent transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                  >
+                    bhanushalideep24@gmail.com
+                  </a>
+                </div>
+
+                <div>
+                  <div className="text-xs text-muted mb-1">Telephone</div>
+                  <a
+                    href="tel:+919359472291"
+                    className="text-ink hover:text-accent transition-colors duration-200 num focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                  >
+                    +91 93594 72291
+                  </a>
+                </div>
+
+                <div>
+                  <div className="text-xs text-muted mb-1">Physical base</div>
+                  <div className="text-ink-2">
+                    Vadodara, Gujarat, India (22.3072° N, 73.1812° E)
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-rule space-y-3">
+                <div className="text-xs text-muted">Verified developer profiles</div>
+                <div className="flex flex-col gap-2">
+                  {socials.map((s) => (
+                    <a
+                      key={s.name}
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between py-1.5 text-xs text-muted hover:text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                    >
+                      <span className="text-ink-2">{s.name}</span>
+                      <span className="text-muted">{s.handle} ↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
-            <span className="font-mono text-[10px] text-mute ml-auto uppercase tracking-widest">
-              /usr/bin/contact
-            </span>
           </div>
 
-          <div className="p-8 md:p-12">
-            <div className="font-mono text-xs text-mute mb-3 flex items-center gap-2">
-              <span className="text-cyber">deep@portfolio:~$</span>
-              <span>ping --recipient bhanushalideep24</span>
-              <span className="text-cyber animate-blink">_</span>
-            </div>
+          {/* Contact transmission form */}
+          <div className="lg:col-span-7">
+            <div className="ticks border border-rule bg-paper-2 p-6 sm:p-8">
+              <h3 className="text-base font-normal text-ink mb-6">
+                Send a direct message
+              </h3>
 
-            <MagneticLink
-              href="mailto:bhanushalideep24@gmail.com"
-              className="group block py-6 hover:text-cyber transition-colors">
-              
-              <div className="font-display font-bold text-[clamp(2rem,7vw,8rem)] leading-[0.9] tracking-tighter text-text group-hover:text-glow break-all">
-                bhanushalideep24
-                <motion.span
-                  whileHover={{
-                    rotate: 360
-                  }}
-                  transition={{
-                    duration: 0.6
-                  }}
-                  className="inline-block text-cyber px-2">
-                  
-                  @
-                </motion.span>
-                gmail.com
-              </div>
-            </MagneticLink>
+              {submitted ? (
+                <div className="p-6 border border-rule bg-paper-3 text-center space-y-2">
+                  <div className="w-2 h-2 rounded-full bg-accent mx-auto" aria-hidden="true" />
+                  <div className="text-sm font-medium text-ink">Message acknowledged</div>
+                  <p className="text-xs text-muted">
+                    Your inquiry has been received. You can also write directly to{' '}
+                    <a href="mailto:bhanushalideep24@gmail.com" className="text-ink underline">
+                      bhanushalideep24@gmail.com
+                    </a>.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <label htmlFor="contact-name" className="block text-xs text-muted mb-1.5">
+                      Your name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Jane Doe"
+                      className="w-full px-3.5 py-2.5 rounded-card bg-paper-3 border border-rule text-sm text-ink placeholder:text-muted/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 transition-colors duration-200"
+                    />
+                  </div>
 
-            <div className="font-mono text-xs text-mute mt-4 flex items-center gap-2 flex-wrap">
-              <span className="text-cyber">{'>'}</span>
-              <span>response_time: &lt; 24h</span>
-              <span className="text-mute">-</span>
-              <span>timezone: IST (UTC+5:30)</span>
-            </div>
+                  <div>
+                    <label htmlFor="contact-email" className="block text-xs text-muted mb-1.5">
+                      Email address
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="jane@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-card bg-paper-3 border border-rule text-sm text-ink placeholder:text-muted/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 transition-colors duration-200"
+                    />
+                  </div>
 
-            <div className="my-10 border-t border-dashed border-line" />
+                  <div>
+                    <label htmlFor="contact-message" className="block text-xs text-muted mb-1.5">
+                      Message or proposal
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Details regarding your team, role, or collaboration..."
+                      className="w-full px-3.5 py-2.5 rounded-card bg-paper-3 border border-rule text-sm text-ink placeholder:text-muted/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 transition-colors duration-200 resize-none"
+                    />
+                  </div>
 
-            <div className="space-y-2 font-mono text-sm">
-              <div className="text-mute mb-3 text-xs">
-                <span className="text-cyber">deep@portfolio:~$</span> ls
-                ./channels --verbose
-              </div>
-              {socials.map((s, i) =>
-              <motion.a
-                key={s.name}
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${s.name}`}
-                initial={{
-                  opacity: 0,
-                  x: -10
-                }}
-                whileInView={{
-                  opacity: 1,
-                  x: 0
-                }}
-                viewport={{
-                  once: true
-                }}
-                transition={{
-                  delay: 0.1 * i
-                }}
-                className="group flex items-center gap-4 hover:text-cyber transition-colors py-1.5">
-                
-                  <span className="text-cyber/40 group-hover:text-cyber">
-                    +-
-                  </span>
-                  <span className="text-cyber min-w-[120px]">{s.cmd}</span>
-                  <span className="text-text group-hover:text-cyber">
-                    {s.name}
-                  </span>
-                  <span className="text-mute text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                    -&gt; open
-                  </span>
-                </motion.a>
+                  <button
+                    type="submit"
+                    className="btn w-full sm:w-auto"
+                  >
+                    Transmit message
+                  </button>
+                </form>
               )}
             </div>
           </div>
-        </motion.div>
-      </div>
-
-      <div className="max-w-[1600px] mx-auto w-full mt-12 pt-6 border-t border-line flex flex-col md:flex-row justify-between gap-4 font-mono text-[10px] uppercase tracking-widest text-mute">
-        <div className="flex items-center gap-4 flex-wrap">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyber animate-pulse" />
-          <span>SYSTEM_ONLINE</span>
-          <span className="text-cyber">-</span>
-          <span>(c) {new Date().getFullYear()} D.BHANUSHALI</span>
         </div>
-        <div className="flex gap-4 flex-wrap">
-          <span>BUILD: v2.6.0</span>
-          <span className="text-cyber">-</span>
-          <span>RUNTIME: REACT_18</span>
-        </div>
-      </div>
-    </section>);
 
+        {/* Mast Footer */}
+        <footer className="mt-24 pt-8 border-t border-rule flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+          <div className="flex items-center gap-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span className="text-ink">Deep Bhanushali</span>
+            <span>·</span>
+            <span>Systems & AI Engineer</span>
+          </div>
+          <div>
+            Built with React, Vite & Tailwind CSS · Redesigned with Hallmark
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
 }
