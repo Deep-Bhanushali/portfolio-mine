@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "Deep Bhanushali | MERN Stack Developer & AI/ML Enthusiast",
-  description: "Building intelligent, scalable web applications — from idea to deployment. Portfolio of Deep Bhanushali, a Computer Science Engineer specializing in AI.",
-  keywords: ["Deep Bhanushali", "MERN Stack", "AI/ML", "Next.js", "Portfolio", "Full Stack Developer"],
+  title: "Deep Bhanushali — Software Engineer & AI Integrator",
+  description: "Full-stack developer building scalable web applications and applied AI solutions with Next.js, Node.js, and TypeScript.",
+  keywords: ["Deep Bhanushali", "Software Engineer", "Full Stack Developer", "Next.js", "React", "Node.js", "AI/ML", "TypeScript"],
   authors: [{ name: "Deep Bhanushali" }],
   openGraph: {
-    title: "Deep Bhanushali | Portfolio",
-    description: "Building intelligent, scalable web applications.",
-    url: "https://deepbhanushali.com", // Placeholder
+    title: "Deep Bhanushali — Software Engineer",
+    description: "Full-stack developer building scalable web applications and applied AI solutions.",
+    url: "https://deepbhanushali.com",
     siteName: "Deep Bhanushali Portfolio",
     locale: "en_US",
     type: "website",
@@ -26,14 +23,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="overflow-x-hidden">
+    <html lang="en" suppressHydrationWarning className="dark scroll-smooth">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
         />
       </head>
-      <body className={`${inter.className} bg-white dark:bg-[#030712] text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300 overflow-x-hidden`}>
+      <body className="font-sans bg-[#fafafa] dark:bg-[#0b0f17] text-zinc-900 dark:text-slate-100 antialiased min-h-screen">
         <Providers>{children}</Providers>
       </body>
     </html>

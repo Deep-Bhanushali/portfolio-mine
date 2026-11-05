@@ -3,47 +3,62 @@
 import { motion } from "framer-motion";
 import { skillCategories } from "@/data/skills";
 import { SectionHeader } from "@/components/ui/Badge";
+import { Wrench } from "lucide-react";
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24">
-      <div className="container mx-auto px-4">
-        <SectionHeader 
-          title="Technical Skills" 
-          subtitle="My toolbox of languages, frameworks, and technologies." 
+    <section id="skills" className="py-24 border-t border-zinc-200/80 dark:border-[#263044] dark:bg-[#0e131f]/50">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          tag="03 // STACK"
+          title="Technical Competencies"
+          subtitle="Core programming languages, application frameworks, machine learning tooling, and cloud infrastructure."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {skillCategories.map((category, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillCategories.map((category, idx) => (
             <motion.div
               key={category.category}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="bg-white dark:bg-slate-900/50 rounded-2xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group/card"
+              transition={{ delay: idx * 0.06 }}
+              className="card-modern card-modern-hover rounded-2xl p-6 flex flex-col justify-between"
             >
-              <h3 className="text-xl font-bold mb-6 text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2 group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors">
-                {category.category}
-              </h3>
-              <div className="flex flex-wrap gap-x-4 gap-y-6">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex flex-col items-center justify-center gap-2 group/skill"
-                  >
-                    <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-slate-50 dark:bg-slate-800 group-hover/skill:bg-blue-50 dark:group-hover/skill:bg-blue-900/30 transition-colors">
-                      {typeof skill.icon === "string" ? (
-                        <i className={`${skill.icon} text-2xl text-slate-600 dark:text-slate-400 group-hover/skill:text-blue-600 dark:group-hover/skill:text-blue-400`} />
-                      ) : (
-                        <skill.icon className="text-2xl text-slate-600 dark:text-slate-400 group-hover/skill:text-blue-600 dark:group-hover/skill:text-blue-400" />
-                      )}
+              <div>
+                <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-100 dark:border-[#263044]">
+                  <h3 className="text-sm font-mono font-bold tracking-tight text-zinc-900 dark:text-white uppercase">
+                    {category.category}
+                  </h3>
+                  <span className="text-[11px] font-mono text-zinc-400 dark:text-slate-400">
+                    {category.skills.length} tools
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  {category.skills.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="group/skill flex items-center gap-2.5 p-2 rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/50 dark:border-[#2a364d] hover:border-zinc-300 dark:hover:border-slate-500 hover:bg-white dark:hover:bg-[#20293d] transition-all"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-white dark:bg-[#151b28] border border-zinc-200/60 dark:border-[#263044] flex items-center justify-center shrink-0 text-zinc-700 dark:text-slate-300 group-hover/skill:text-blue-600 dark:group-hover/skill:text-sky-400 transition-colors">
+                        {typeof skill.icon === "string" ? (
+                          <i className={`${skill.icon} text-sm`} />
+                        ) : (
+                          <skill.icon className="text-sm" />
+                        )}
+                      </div>
+                      <span className="text-xs font-medium text-zinc-700 dark:text-slate-200 group-hover/skill:text-zinc-950 dark:group-hover/skill:white truncate">
+                        {skill.name}
+                      </span>
                     </div>
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover/skill:text-slate-900 dark:group-hover/skill:text-slate-100 transition-colors text-center max-w-[80px]">
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4 mt-4 border-t border-zinc-100 dark:border-[#263044] flex items-center justify-between text-[10px] font-mono text-zinc-400 dark:text-slate-400">
+                <span>Production tested</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               </div>
             </motion.div>
           ))}

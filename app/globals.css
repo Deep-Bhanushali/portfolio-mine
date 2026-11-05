@@ -2,63 +2,72 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-
 @theme {
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-violet-500: #8b5cf6;
-  --color-violet-600: #7c3aed;
+  --color-canvas-dark: #0b0f17;
+  --color-surface-dark: #151b28;
+  --color-surface-elevated: #1a2234;
+  --color-border-dark: #263044;
+  --color-accent-blue: #38bdf8;
+  --color-accent-indigo: #818cf8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   
   body {
-    @apply bg-white dark:bg-[#030712] text-slate-900 dark:text-slate-100 transition-colors duration-300;
+    @apply bg-[#fafafa] dark:bg-[#0b0f17] text-zinc-900 dark:text-slate-100 transition-colors duration-200 selection:bg-zinc-900 selection:text-white dark:selection:bg-blue-500 dark:selection:text-white;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.25);
+    color: inherit;
   }
 }
 
 @layer utilities {
-  .glass {
-    @apply bg-white/80 dark:bg-[#030712]/80 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] dark:shadow-none;
-  }
-  
-  .mesh-gradient {
-    @apply bg-white dark:bg-[#030712];
-    background-image: 
-      radial-gradient(at 0% 0%, hsla(210, 100%, 98%, 1) 0, transparent 50%), 
-      radial-gradient(at 50% 0%, hsla(230, 100%, 98%, 1) 0, transparent 50%), 
-      radial-gradient(at 100% 0%, hsla(260, 100%, 98%, 1) 0, transparent 50%);
+  /* Crisp Subtle Technical Dot Grid */
+  .bg-grid-pattern {
+    background-size: 28px 28px;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
   }
 
-  .dark .mesh-gradient {
-    background-image: 
-      radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-      radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
-      radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+  .dark .bg-grid-pattern {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
   }
 
-  .grid-pattern {
-    background-size: 40px 40px;
-    background-image: linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+  /* Luminous, Layered Modern Card with Visible Separation */
+  .card-modern {
+    @apply bg-white/90 dark:bg-[#141a27]/90 backdrop-blur-md border border-zinc-200/90 dark:border-[#263044] shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)];
   }
 
-  .dark .grid-pattern {
-    background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  .card-modern-hover {
+    @apply transition-all duration-300 hover:border-zinc-400/80 dark:hover:border-[#384661] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:hover:shadow-[0_8px_30px_rgba(56,189,248,0.08)] dark:hover:bg-[#182030];
   }
 
-  .accent-glow {
-    @apply shadow-[0_0_20px_rgba(59,130,246,0.5)] dark:shadow-[0_0_30px_rgba(124,58,237,0.4)];
+  /* Inner Surface Layer for Sub-cards / Code blocks */
+  .surface-nested {
+    @apply bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d];
+  }
+
+  /* Ambient Glow effects */
+  .ambient-glow-blue {
+    background: radial-gradient(500px circle at center, rgba(56, 189, 248, 0.15), transparent 70%);
+  }
+
+  .ambient-glow-purple {
+    background: radial-gradient(500px circle at center, rgba(129, 140, 248, 0.12), transparent 70%);
   }
 }
 
-/* Custom Scrollbar */
+/* Custom Minimal Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -66,16 +75,5 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-slate-400 dark:hover:bg-slate-700 transition-colors;
-}
-
-/* Animations */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+  @apply bg-zinc-300 dark:bg-slate-700/80 rounded-full hover:bg-zinc-400 dark:hover:bg-slate-600 transition-colors;
 }

@@ -4,9 +4,10 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Mail, Phone, Send, Loader2 } from "lucide-react";
+import { Mail, Phone, Send, Loader2, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import toast, { Toaster } from "react-hot-toast";
+import { openMailer, openPhone } from "@/lib/contact";
 
 export function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -25,6 +26,7 @@ export function Contact() {
         user_email: formData.get("user_email"),
         subject: formData.get("subject"),
         message: formData.get("message"),
+        website_check: formData.get("website_check"),
       };
 
       const response = await fetch("/api/contact", {
@@ -37,161 +39,256 @@ export function Contact() {
 
       if (!response.ok) throw new Error("Failed to send message");
 
-      toast.success("Message sent successfully! I'll get back to you soon.", {
+      toast.success("Message dispatched! I'll get back to you shortly.", {
         duration: 5000,
         position: "bottom-right",
         style: {
-          background: "#0F172A",
+          background: "#18181b",
           color: "#fff",
-          border: "1px solid #1E293B"
-        }
+          border: "1px solid #27272a",
+          fontSize: "13px",
+        },
       });
       formRef.current.reset();
     } catch (error) {
       console.error("Contact Error:", error);
-      toast.error("Oops! Something went wrong. Please try again later.");
+      toast.error("Could not send message. Please reach out directly via email.", {
+        duration: 5000,
+        position: "bottom-right",
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="py-24">
+    <section id="contact" className="py-24 border-t border-zinc-200/80 dark:border-[#263044]">
       <Toaster />
-      <div className="container mx-auto px-4">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Let's build something together"
-          subtitle="Have a question or want to work together? Feel free to reach out!"
+          tag="05 // CONTACT"
+          title="Start a Conversation"
+          subtitle="Whether you have an engineering role, contract project, or technical question, feel free to reach out."
         />
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Left Side: Info */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+          {/* Left Side: Contact Channels (2 cols) */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="lg:col-span-2 space-y-4"
           >
-            <div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
-                Contact Information
+            {/* Quick Status Card */}
+            <div className="card-modern rounded-2xl p-6">
+              <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-slate-400 mb-3">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>AVAILABILITY</span>
+              </div>
+              <h3 className="text-lg font-bold text-zinc-950 dark:text-white mb-2">
+                Open for New Opportunities
               </h3>
-              <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-                I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-slate-300 leading-relaxed">
+                Currently available for full-time engineering roles, high-impact contract work, and AI system integration.
               </p>
+              <div className="mt-4 pt-4 border-t border-zinc-100 dark:border-[#263044] text-xs font-mono text-zinc-400 dark:text-slate-400">
+                Response time: &lt; 24 hours
+              </div>
             </div>
 
-            <div className="space-y-6">
-              <a href="mailto:bhanushalideep24@gmail.com" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                  <Mail size={20} />
+            {/* Direct Channels */}
+            <div className="card-modern rounded-2xl p-6 space-y-3">
+              {/* Email */}
+              <button
+                type="button"
+                onClick={() => openMailer()}
+                className="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d] hover:border-zinc-300 dark:hover:border-slate-500 transition-colors group/email text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-300 flex items-center justify-center shrink-0 group-hover/email:bg-blue-600 group-hover/email:text-white transition-colors">
+                    <Mail size={15} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono text-zinc-400 dark:text-slate-400 uppercase">Email</div>
+                    <div className="text-xs font-mono font-medium text-zinc-800 dark:text-white truncate">
+                      bhanu••••••@gmail.com
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-sm text-slate-500 dark:text-slate-500 font-medium">Email</div>
-                  <div className="text-slate-900 dark:text-slate-200 font-bold">bhanushalideep24@gmail.com</div>
+                <span className="text-[11px] font-mono text-blue-600 dark:text-sky-400 group-hover/email:underline flex items-center gap-1">
+                  Open Mailer <ArrowUpRight size={13} />
+                </span>
+              </button>
+
+              {/* Phone */}
+              <button
+                type="button"
+                onClick={() => openPhone()}
+                className="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d] hover:border-zinc-300 dark:hover:border-slate-500 transition-colors group/phone text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover/phone:bg-emerald-600 group-hover/phone:text-white transition-colors">
+                    <Phone size={15} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono text-zinc-400 dark:text-slate-400 uppercase">Direct</div>
+                    <div className="text-xs font-mono font-medium text-zinc-800 dark:text-white">
+                      +91 935•••••291
+                    </div>
+                  </div>
                 </div>
+                <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 group-hover/phone:underline flex items-center gap-1">
+                  Call <ArrowUpRight size={13} />
+                </span>
+              </button>
+
+              {/* LinkedIn */}
+              <a
+                href="https://www.linkedin.com/in/deep-bhanushali-73307a341"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d] hover:border-zinc-300 dark:hover:border-slate-500 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-[#151b28] text-zinc-700 dark:text-slate-300 flex items-center justify-center shrink-0 border border-transparent dark:border-[#263044]">
+                    <FaLinkedin size={15} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono text-zinc-400 dark:text-slate-400 uppercase">LinkedIn</div>
+                    <div className="text-xs font-mono font-medium text-zinc-800 dark:text-white">
+                      Deep Bhanushali
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight size={14} className="text-zinc-400 dark:text-slate-400" />
               </a>
 
-              <a href="tel:+919359472291" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-900/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white transition-all">
-                  <Phone size={20} />
+              {/* GitHub */}
+              <a
+                href="https://github.com/Deep-Bhanushali"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d] hover:border-zinc-300 dark:hover:border-slate-500 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-[#151b28] text-zinc-700 dark:text-slate-300 flex items-center justify-center shrink-0 border border-transparent dark:border-[#263044]">
+                    <FaGithub size={15} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono text-zinc-400 dark:text-slate-400 uppercase">GitHub</div>
+                    <div className="text-xs font-mono font-medium text-zinc-800 dark:text-white">
+                      Deep-Bhanushali
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-sm text-slate-500 dark:text-slate-500 font-medium">Phone</div>
-                  <div className="text-slate-900 dark:text-slate-200 font-bold">+91 93594 72291</div>
-                </div>
-              </a>
-
-              <a href="https://www.linkedin.com/in/deep-bhanushali-73307a341" target="_blank" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                  <FaLinkedin size={20} />
-                </div>
-                <div>
-                  <div className="text-sm text-slate-500 dark:text-slate-500 font-medium">LinkedIn</div>
-                  <div className="text-slate-900 dark:text-slate-200 font-bold">Deep Bhanushali</div>
-                </div>
-              </a>
-
-              <a href="https://github.com/Deep-Bhanushali" target="_blank" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:bg-slate-900 group-hover:text-white transition-all">
-                  <FaGithub size={20} />
-                </div>
-                <div>
-                  <div className="text-sm text-slate-500 dark:text-slate-500 font-medium">GitHub</div>
-                  <div className="text-slate-900 dark:text-slate-200 font-bold">Deep-Bhanushali</div>
-                </div>
+                <ArrowUpRight size={14} className="text-zinc-400 dark:text-slate-400" />
               </a>
             </div>
           </motion.div>
 
-          {/* Right Side: Form */}
+          {/* Right Side: Modern Minimalist Form (3 cols) */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white dark:bg-slate-900/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl"
+            transition={{ delay: 0.1 }}
+            className="lg:col-span-3 card-modern rounded-2xl p-6 sm:p-8"
           >
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Name</label>
+            <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-100 dark:border-[#263044]">
+              <h3 className="text-base font-bold text-zinc-950 dark:text-white">
+                Send a Direct Message
+              </h3>
+              <span className="text-xs font-mono text-zinc-400 dark:text-slate-400">
+                Encrypted & Delivered to Inbox
+              </span>
+            </div>
+
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-mono text-zinc-500 dark:text-slate-300">
+                    YOUR NAME
+                  </label>
                   <input
                     required
                     name="user_name"
                     type="text"
-                    placeholder="John Doe"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    placeholder="Alex Morgan"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/90 dark:border-[#2a364d] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-zinc-900 dark:focus:border-sky-400 transition-colors"
                   />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Email</label>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-mono text-zinc-500 dark:text-slate-300">
+                    EMAIL ADDRESS
+                  </label>
                   <input
                     required
                     name="user_email"
                     type="email"
-                    placeholder="john@example.com"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    placeholder="alex@company.com"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/90 dark:border-[#2a364d] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-zinc-900 dark:focus:border-sky-400 transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Subject</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-mono text-zinc-500 dark:text-slate-300">
+                  SUBJECT
+                </label>
                 <input
                   required
                   name="subject"
                   type="text"
-                  placeholder="Project Inquiry"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                  placeholder="Software Engineering Role / Project Inquiry"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/90 dark:border-[#2a364d] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-zinc-900 dark:focus:border-sky-400 transition-colors"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Message</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-mono text-zinc-500 dark:text-slate-300">
+                  MESSAGE
+                </label>
                 <textarea
                   required
                   name="message"
-                  rows={5}
-                  placeholder="Tell me about your project..."
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none transition-all resize-none"
+                  rows={4}
+                  placeholder="Details regarding your team, timelines, or technical requirements..."
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/90 dark:border-[#2a364d] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-zinc-900 dark:focus:border-sky-400 transition-colors resize-none"
                 />
               </div>
 
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-4 text-lg"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="animate-spin" /> Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send size={18} /> Send Message
-                  </>
-                )}
-              </Button>
+              {/* Anti-bot honeypot field - hidden from users */}
+              <div className="hidden" aria-hidden="true">
+                <input
+                  type="text"
+                  name="website_check"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
+              <div className="pt-2">
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  disabled={isSubmitting}
+                  className="w-full py-3"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      <span>Sending message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={15} />
+                      <span>Send Message</span>
+                    </>
+                  )}
+                </Button>
+              </div>
             </form>
           </motion.div>
         </div>

@@ -3,7 +3,12 @@ import nodemailer from "nodemailer";
 
 export async function POST(req: Request) {
   try {
-    const { user_name, user_email, subject, message } = await req.json();
+    const { user_name, user_email, subject, message, website_check } = await req.json();
+
+    // Anti-bot honeypot check
+    if (website_check) {
+      return NextResponse.json({ message: "Dispatched successfully" });
+    }
 
     // Create a transporter using your email service
     const transporter = nodemailer.createTransport({

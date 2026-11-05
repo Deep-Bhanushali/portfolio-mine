@@ -3,12 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/data/projects";
-import { Card } from "@/components/ui/Card";
-import { SectionHeader, Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { ExternalLink } from "lucide-react";
+import { SectionHeader } from "@/components/ui/Badge";
+import { ArrowUpRight, ExternalLink, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import Link from "next/link";
 import Image from "next/image";
 
 const categories = ["All", "MERN Stack", "AI/ML", "Next.js"];
@@ -16,115 +13,160 @@ const categories = ["All", "MERN Stack", "AI/ML", "Next.js"];
 export function Projects() {
   const [filter, setFilter] = useState("All");
 
-  const filteredProjects = projects.filter((project) => 
-    filter === "All" || project.tags.includes(filter)
+  const filteredProjects = projects.filter(
+    (project) => filter === "All" || project.tags.includes(filter)
   );
 
   return (
-    <section id="projects" className="py-24">
-      <div className="container mx-auto px-4">
-        <SectionHeader 
-          title="Featured Projects" 
-          subtitle="A showcase of my recent work, ranging from full-stack applications to AI models." 
-        />
+    <section id="projects" className="py-24 border-t border-zinc-200/80 dark:border-[#263044]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <SectionHeader
+            tag="02 // WORK"
+            title="Featured Projects"
+            subtitle="Selected production-ready applications, marketplaces, and machine learning platforms."
+            className="mb-0"
+          />
 
-        {/* Filter Bar */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setFilter(category)}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-                filter === category
-                  ? "bg-blue-600 text-white shadow-lg shadow-blue-500/25"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+          {/* Segmented Filter Pill Bar */}
+          <div className="inline-flex p-1 rounded-full bg-zinc-100 dark:bg-[#151b28] border border-zinc-200/80 dark:border-[#263044] self-start md:self-auto">
+            {categories.map((category) => {
+              const active = filter === category;
+              return (
+                <button
+                  key={category}
+                  onClick={() => setFilter(category)}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                    active
+                      ? "text-zinc-950 dark:text-white font-semibold"
+                      : "text-zinc-600 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="filter-bubble"
+                      className="absolute inset-0 bg-white dark:bg-[#253046] rounded-full shadow-sm"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <motion.div 
-          layout
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        {/* Projects Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
+            {filteredProjects.map((project, idx) => (
+              <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, delay: idx * 0.05 }}
+                className="group/item card-modern card-modern-hover rounded-2xl overflow-hidden flex flex-col justify-between"
               >
-                <Card className="h-full flex flex-col p-0 overflow-hidden group">
-                  {/* Project Image */}
-                  <div className="relative h-48 w-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    {project.image ? (
-                      <Image 
-                        src={project.image} 
-                        alt={project.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    ) : (
-                      <>
-                        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-violet-500/20 mix-blend-overlay group-hover:opacity-0 transition-opacity" />
-                        <div className="absolute inset-0 flex items-center justify-center text-slate-400 dark:text-slate-600 font-bold text-lg opacity-20 group-hover:opacity-40 transition-opacity">
-                          {project.title}
-                        </div>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex flex-wrap gap-2 mb-4">
+                <div>
+                  {/* Window Chrome Header */}
+                  <div className="px-4 py-3 border-b border-zinc-100 dark:border-[#263044] flex items-center justify-between text-xs text-zinc-400">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 dark:bg-slate-700" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 dark:bg-slate-700" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 dark:bg-slate-700" />
+                    </div>
+                    <div className="font-mono text-[11px] text-zinc-400 dark:text-slate-400 truncate max-w-[200px]">
+                      {project.liveDemo.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                    </div>
+                    <div className="flex items-center gap-1">
                       {project.tags.map((tag) => (
-                        <Badge key={tag} variant={tag === "AI/ML" ? "violet" : "blue"}>
+                        <span
+                          key={tag}
+                          className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-[#1a2234] text-zinc-600 dark:text-slate-300 border border-transparent dark:border-[#2a364d]"
+                        >
                           {tag}
-                        </Badge>
+                        </span>
                       ))}
                     </div>
+                  </div>
 
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      {project.title}
-                    </h3>
-                    
-                    <p className="text-slate-600 dark:text-slate-400 text-sm line-clamp-3 mb-6 flex-grow">
+                  {/* Project Screenshot / Visual */}
+                  <div className="relative h-52 sm:h-56 w-full bg-zinc-100 dark:bg-[#151b28] overflow-hidden">
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover object-top group-hover/item:scale-[1.03] transition-transform duration-500 ease-out"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center font-mono text-xs text-zinc-400">
+                        {project.title}
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity" />
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="p-6">
+                    <div className="flex items-baseline justify-between gap-2 mb-2">
+                      <h3 className="text-xl font-bold text-zinc-950 dark:text-white tracking-tight group-hover/item:text-blue-600 dark:group-hover/item:text-sky-400 transition-colors">
+                        {project.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-sm text-zinc-600 dark:text-slate-300 leading-relaxed mb-4">
                       {project.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.tech.slice(0, 4).map((t) => (
-                        <span key={t} className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-500 border border-slate-200 dark:border-slate-800 px-2 py-0.5 rounded">
+                    {project.highlight && (
+                      <div className="mb-5 p-2.5 rounded-lg bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d] text-xs font-mono text-zinc-600 dark:text-slate-200">
+                        <span className="text-blue-600 dark:text-sky-400 font-semibold">&bull; </span>
+                        {project.highlight}
+                      </div>
+                    )}
+
+                    {/* Tech Stack Chips */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-[#1a2234] text-zinc-600 dark:text-slate-300 border border-zinc-200/60 dark:border-[#2a364d]"
+                        >
                           {t}
                         </span>
                       ))}
-                      {project.tech.length > 4 && (
-                        <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 border border-slate-200 dark:border-slate-800 px-2 py-0.5 rounded">
-                          +{project.tech.length - 4}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex gap-3 mt-auto">
-                      <Link href={project.liveDemo} target="_blank" className="flex-grow">
-                        <Button variant="primary" size="sm" className="w-full">
-                          Live Demo <ExternalLink size={14} />
-                        </Button>
-                      </Link>
-                      <Link href={project.github} target="_blank" className="flex-grow">
-                        <Button variant="outline" size="sm" className="w-full">
-                          Code <FaGithub size={14} />
-                        </Button>
-                      </Link>
                     </div>
                   </div>
-                </Card>
-              </motion.div>
+                </div>
+
+                {/* Footer Action Links */}
+                <div className="px-6 py-4 bg-zinc-50/70 dark:bg-[#121722]/90 border-t border-zinc-100 dark:border-[#263044] flex items-center justify-between text-xs font-medium">
+                  <a
+                    href={project.liveDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-zinc-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-semibold"
+                  >
+                    <Globe size={13} />
+                    <span>Live Preview</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+                  >
+                    <FaGithub size={13} />
+                    <span>Source Code</span>
+                  </a>
+                </div>
+              </motion.article>
             ))}
           </AnimatePresence>
         </motion.div>

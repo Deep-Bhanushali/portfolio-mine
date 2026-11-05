@@ -2,227 +2,313 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { Mail, ExternalLink, FileText, Code2 } from "lucide-react";
+import {
+  ArrowDown,
+  Mail,
+  Terminal as TerminalIcon,
+  Clock,
+  Sparkles,
+  MapPin,
+  ExternalLink,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { useState, useEffect, useRef } from "react";
+import { SiLeetcode } from "react-icons/si";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-
-interface Particle {
-  id: number;
-  width: number;
-  height: number;
-  left: string;
-  top: string;
-  moveX: number[];
-  moveY: number[];
-  duration: number;
-}
+import { openMailer } from "@/lib/contact";
 
 export function Hero() {
-  const [particles, setParticles] = useState<Particle[]>([]);
-  const typewriterRef = useRef<HTMLDivElement>(null);
+  const [activeTab, setActiveTab] = useState<"stack" | "role" | "meta">("stack");
+  const [currentTime, setCurrentTime] = useState("");
 
   useEffect(() => {
-    const generatedParticles = [...Array(20)].map((_, i) => ({
-      id: i,
-      width: Math.random() * 300 + 100,
-      height: Math.random() * 300 + 100,
-      left: `${Math.random() * 100}%`,
-      top: `${Math.random() * 100}%`,
-      moveX: [0, Math.random() * 100 - 50],
-      moveY: [0, Math.random() * 100 - 50],
-      duration: Math.random() * 10 + 10,
-    }));
-    setParticles(generatedParticles);
-
-    // Optimized Typewriter Logic (Bypasses React Render Cycle)
-    const el = typewriterRef.current;
-    if (!el) return;
-
-    const words = ["MERN Stack Developer", "AI/ML Enthusiast", "Full Stack Engineer"];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    let timeoutId: NodeJS.Timeout;
-
-    const tick = () => {
-      const current = words[wordIndex];
-      el.textContent = deleting
-        ? current.substring(0, charIndex--)
-        : current.substring(0, charIndex++);
-
-      let delta = deleting ? 50 : 100;
-
-      if (!deleting && charIndex === current.length + 1) {
-        deleting = true;
-        delta = 1500; // Pause at end of word
-      } else if (deleting && charIndex < 0) {
-        deleting = false;
-        charIndex = 0;
-        wordIndex = (wordIndex + 1) % words.length;
-        delta = 500; // Pause before next word
-      }
-
-      timeoutId = setTimeout(tick, delta);
+    const updateTime = () => {
+      const now = new Date();
+      const options: Intl.DateTimeFormatOptions = {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      };
+      setCurrentTime(new Intl.DateTimeFormat("en-GB", options).format(now));
     };
 
-    tick();
-    return () => clearTimeout(timeoutId);
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-20 isolate" style={{ perspective: '1000px', backfaceVisibility: 'hidden' }}>
-      {/* Background Decoration */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="mesh-gradient absolute inset-0" />
-        <div className="grid-pattern absolute inset-0 opacity-[0.3] dark:opacity-[0.1]" />
+    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+      {/* Background Subtle Technical Grid */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-60 dark:opacity-40 pointer-events-none" />
 
-        {/* Animated Background Blobs - Desktop Only to prevent mobile flicker */}
-        <div className="hidden md:block absolute top-0 left-0 w-full h-full overflow-hidden">
-          {particles.map((particle) => (
-            <motion.div
-              key={particle.id}
-              className="absolute bg-blue-400/20 dark:bg-blue-600/10 rounded-full blur-[80px]"
-              style={{  
-                width: particle.width,
-                height: particle.height,
-                left: particle.left,
-                top: particle.top,
-                willChange: 'transform, opacity',
-                transform: 'translate3d(0,0,0)',
-                backfaceVisibility: 'hidden'
-              }}
-              animate={{
-                x: particle.moveX,
-                y: particle.moveY,
-                scale: [1, 1.1, 1], 
-                opacity: [0.2, 0.4, 0.2],
-              }}
-              transition={{
-                duration: particle.duration,
-                repeat: Infinity,
-                repeatType: "reverse",
-                ease: "linear"
-              }}
-            />
-          ))}
-        </div>
-      </div>
+      {/* Radiant Ambient Illumination */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[750px] h-[450px] bg-gradient-to-tr from-blue-500/15 via-sky-500/15 to-indigo-500/15 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-40 -left-20 w-[450px] h-[350px] bg-indigo-600/10 dark:bg-indigo-500/15 blur-[140px] rounded-full pointer-events-none -z-10" />
 
-      <div className="container mx-auto px-4 relative z-10 text-center">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Availability Pill */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          style={{ 
-            willChange: "transform, opacity",
-            transform: 'translate3d(0,0,0)',
-            backfaceVisibility: 'hidden',
-            WebkitFontSmoothing: 'antialiased'
-          }}
+          transition={{ duration: 0.4 }}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#151b28] border border-zinc-200/90 dark:border-[#263044] shadow-[0_1px_2px_rgba(0,0,0,0.05)] text-xs text-zinc-700 dark:text-slate-200 mb-8"
         >
-          <Badge className="mb-8 py-2 px-6 text-sm font-semibold tracking-wide uppercase bg-blue-100/80 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 backdrop-blur-sm border border-blue-200/50 dark:border-blue-700/30">
-            <span className="flex h-2 w-2 mr-2">
-              <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-            </span>
-            Open for opportunity
-          </Badge>
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span className="font-medium">Available for work</span>
+          <span className="text-zinc-300 dark:text-slate-600">•</span>
+          <span className="text-zinc-500 dark:text-slate-400 flex items-center gap-1">
+            <MapPin size={11} /> Vadodara, India
+          </span>
+        </motion.div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-8xl font-black mb-6 md:mb-8 tracking-tighter text-slate-900 dark:text-white" style={{ transform: 'translate3d(0,0,0)' }}>
-            Hi, I&apos;m <br className="sm:hidden" />
-            <span className="relative inline-block mt-2 md:mt-0">
-              <span className="relative z-10 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-violet-600 to-indigo-600 dark:from-blue-400 dark:via-violet-400 dark:to-indigo-400">
-                Deep Bhanushali
-              </span>
-              <motion.span
-                className="absolute -bottom-1 md:-bottom-2 left-0 w-full h-2 md:h-3 bg-blue-100 dark:bg-blue-900/30 -z-10 rounded-full origin-left"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: 0.8, duration: 1 }}
-              />
-            </span>
-          </h1>
+        {/* Main Headline */}
+        <div className="space-y-4 max-w-3xl">
+          <motion.h1
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.1]"
+          >
+            Deep Bhanushali
+          </motion.h1>
 
-          <div className="flex items-center justify-center mb-8 md:mb-10">
-            <div 
-              className="text-xl sm:text-2xl md:text-4xl font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center min-w-[280px]"
-              style={{ 
-                height: '1.2em', // Fixed height
-                lineHeight: '1.2em', // Stable line height
-                willChange: 'transform',
-                transform: 'translate3d(0,0,0)',
-                backfaceVisibility: 'hidden',
-                WebkitFontSmoothing: 'antialiased'
-              }}
-            >
-              <span ref={typewriterRef} className="inline-block" style={{ fontWeight: 'inherit' }} />
-              <span className="inline-block w-1 h-[0.9em] bg-blue-600 dark:bg-blue-400 ml-1 animate-pulse" />
-            </div>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="text-xl sm:text-2xl text-zinc-600 dark:text-zinc-300 font-normal leading-relaxed"
+          >
+            Software engineer building scalable web applications and applied machine learning systems.
+          </motion.p>
 
-          <p className="text-base sm:text-lg md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto mb-10 md:mb-12 leading-relaxed font-medium px-2 sm:px-0">
-            Building <span className="text-blue-600 dark:text-blue-400 font-semibold">intelligent, scalable</span> web applications — from idea to deployment.
-            Passionate about bridging software engineering and AI-driven solutions.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.25 }}
+            className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed pt-1"
+          >
+            Currently interning as a MERN Stack Developer at{" "}
+            <span className="text-zinc-900 dark:text-zinc-200 font-medium">EnactOn Technologies</span>,
+            focusing on production React/Next.js architectures, secure REST APIs, and embedded AI integrations.
+            Graduating from Parul University with AI specialization (8.63 CGPA).
+          </motion.p>
+        </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12 md:mb-16">
-            <Button size="lg" className="w-full sm:w-auto h-12 sm:h-14 px-8 sm:px-10 text-base sm:text-lg rounded-2xl bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95" onClick={() => document.getElementById('projects')?.scrollIntoView()}>
-              Explore Projects <ExternalLink size={18} className="ml-2" />
-            </Button>
-            <Button size="lg" className="w-full sm:w-auto h-12 sm:h-14 px-8 sm:px-10 text-base sm:text-lg rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all hover:scale-105 active:scale-95" onClick={() => window.open('/resume.pdf', '_blank')}>
-              Resume <FileText size={18} className="ml-2" />
-            </Button>
-          </div>
+        {/* Action Buttons & Socials */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.3 }}
+          className="flex flex-wrap items-center gap-3 pt-8 pb-12"
+        >
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            View Projects <ArrowDown size={14} />
+          </Button>
 
-          <div className="flex items-center justify-center gap-6 sm:gap-10 mb-8 md:mb-12">
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => openMailer()}
+            className="gap-2"
+          >
+            <Mail size={14} />
+            <span>Email Me</span>
+          </Button>
+
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center font-medium transition-all duration-150 cursor-pointer select-none bg-transparent text-zinc-900 dark:text-slate-200 border border-zinc-300/80 dark:border-[#263044] hover:border-zinc-400 dark:hover:border-slate-500 hover:bg-zinc-100/50 dark:hover:bg-[#1a2234] active:scale-[0.98] px-4.5 py-2.5 text-sm rounded-xl gap-2"
+          >
+            <span>Resume</span>
+            <ExternalLink size={14} />
+          </a>
+
+          <div className="h-5 w-[1px] bg-zinc-200 dark:bg-[#263044] mx-2 hidden sm:block" />
+
+          {/* Social Links */}
+          <div className="flex items-center gap-2">
             {[
-              { icon: FaGithub, href: "https://github.com/Deep-Bhanushali" },
-              { icon: FaLinkedin, href: "https://www.linkedin.com/in/deep-bhanushali-73307a341" },
-              { icon: Code2, href: "https://leetcode.com/u/DeepBhanushali24/" },
-              { icon: Mail, href: "mailto:bhanushalideep24@gmail.com" },
-            ].map((social, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -5, scale: 1.1 }}
-                className="relative group"
-                style={{ willChange: 'transform' }}
+              {
+                icon: FaGithub,
+                href: "https://github.com/Deep-Bhanushali",
+                label: "GitHub",
+              },
+              {
+                icon: FaLinkedin,
+                href: "https://www.linkedin.com/in/deep-bhanushali-73307a341",
+                label: "LinkedIn",
+              },
+              {
+                icon: SiLeetcode,
+                href: "https://leetcode.com/u/DeepBhanushali24/",
+                label: "LeetCode",
+              },
+            ].map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="p-2.5 rounded-xl border border-zinc-200/80 dark:border-[#263044] bg-white/70 dark:bg-[#151b28] text-zinc-600 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-slate-500 transition-colors"
               >
-                <div className="absolute -inset-2 bg-gradient-to-r from-blue-600 to-violet-600 rounded-full opacity-0 group-hover:opacity-20 blur transition-opacity" />
-                <Link href={social.href} target="_blank" className="relative text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors">
-                  <social.icon size={28} />
-                </Link>
-              </motion.div>
+                <social.icon size={16} />
+              </a>
             ))}
           </div>
         </motion.div>
+
+        {/* Modern Bento Matrix / Developer Status Console */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          {/* Card 1: Live Status & Local Time */}
+          <div className="card-modern rounded-2xl p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-slate-400 pb-3 border-b border-zinc-100 dark:border-[#263044]">
+              <span className="flex items-center gap-1.5">
+                <Clock size={13} className="text-blue-500" />
+                <span>LOCAL TIME</span>
+              </span>
+              <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md border border-emerald-200/60 dark:border-emerald-700/60">
+                IST (UTC+5:30)
+              </span>
+            </div>
+
+            <div className="py-4">
+              <div className="text-3xl font-mono font-bold tracking-tight text-zinc-900 dark:text-white">
+                {currentTime || "16:00:00"}
+              </div>
+              <p className="text-xs text-zinc-500 dark:text-slate-400 mt-1">
+                Vadodara, Gujarat · Open for worldwide remote
+              </p>
+            </div>
+
+            <div className="pt-2 text-[11px] text-zinc-500 dark:text-slate-400 flex items-center justify-between">
+              <span>Status:</span>
+              <span className="font-medium text-zinc-800 dark:text-slate-200">
+                Shipping code daily
+              </span>
+            </div>
+          </div>
+
+          {/* Card 2: Current Focus */}
+          <div className="card-modern rounded-2xl p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-slate-400 pb-3 border-b border-zinc-100 dark:border-[#263044]">
+              <span className="flex items-center gap-1.5">
+                <Sparkles size={13} className="text-violet-500" />
+                <span>CURRENT ROLE</span>
+              </span>
+              <span className="text-[10px] font-mono text-zinc-400 dark:text-slate-400">
+                2025 – PRESENT
+              </span>
+            </div>
+
+            <div className="py-4">
+              <h4 className="text-base font-semibold text-zinc-900 dark:text-white">
+                EnactOn Technologies
+              </h4>
+              <p className="text-xs text-blue-600 dark:text-sky-400 font-mono mt-0.5">
+                MERN Stack Developer Intern
+              </p>
+              <p className="text-xs text-zinc-600 dark:text-slate-300 mt-2 leading-relaxed">
+                Building full-stack customer portals, custom React hooks, and secure microservices.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {["React", "Node.js", "Express", "MongoDB", "AWS"].map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-[#1a2234] text-zinc-600 dark:text-slate-300 border border-zinc-200/60 dark:border-[#2a364d]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Card 3: Interactive Spec / Terminal Console */}
+          <div className="card-modern rounded-2xl p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-slate-400 pb-3 border-b border-zinc-100 dark:border-[#263044]">
+              <span className="flex items-center gap-1.5">
+                <TerminalIcon size={13} className="text-zinc-700 dark:text-slate-300" />
+                <span>SYSTEM SPEC</span>
+              </span>
+              <div className="flex gap-1">
+                {(["stack", "role", "meta"] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`text-[10px] uppercase font-mono px-1.5 py-0.5 rounded transition-colors ${
+                      activeTab === tab
+                        ? "bg-zinc-900 text-white dark:bg-blue-600 dark:text-white font-bold"
+                        : "text-zinc-500 hover:text-zinc-900 dark:text-slate-400 dark:hover:text-white"
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="py-3 font-mono text-xs">
+              {activeTab === "stack" && (
+                <div className="space-y-1 text-zinc-700 dark:text-slate-200">
+                  <div><span className="text-blue-600 dark:text-sky-400">$</span> core_stack:</div>
+                  <div className="pl-3 text-[11px] text-zinc-500 dark:text-slate-300">
+                    &bull; Next.js 16 · React 19 · TS<br />
+                    &bull; Node.js · Express · Prisma<br />
+                    &bull; MongoDB · PostgreSQL · Stripe<br />
+                    &bull; TensorFlow.js · WebSockets
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "role" && (
+                <div className="space-y-1 text-zinc-700 dark:text-slate-200">
+                  <div><span className="text-emerald-600 dark:text-emerald-400">$</span> education:</div>
+                  <div className="pl-3 text-[11px] text-zinc-500 dark:text-slate-300">
+                    &bull; Parul University (2022-2026)<br />
+                    &bull; B.Tech CSE (AI Specialization)<br />
+                    &bull; Current CGPA: 8.63 / 10.0
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "meta" && (
+                <div className="space-y-1 text-zinc-700 dark:text-slate-200">
+                  <div><span className="text-violet-600 dark:text-indigo-400">$</span> quick_links:</div>
+                  <div className="pl-3 text-[11px] text-zinc-500 dark:text-slate-300">
+                    &bull; github.com/Deep-Bhanushali<br />
+                    &bull; 6+ Shipped Live Demos<br />
+                    &bull; Clean, testable code
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="pt-2 text-[10px] font-mono text-zinc-400 dark:text-slate-400 flex items-center justify-between">
+              <span>mode: production</span>
+              <span className="text-emerald-500">online</span>
+            </div>
+          </div>
+        </motion.div>
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 cursor-pointer"
-        onClick={() => document.getElementById('about')?.scrollIntoView()}
-      >
-        <div className="w-8 h-14 border-2 border-slate-200 dark:border-slate-800 rounded-full flex justify-center p-2 backdrop-blur-sm">
-          <motion.div
-            animate={{ y: [0, 20, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-1.5 h-3 bg-blue-600 dark:bg-blue-400 rounded-full"
-          />
-        </div>
-      </motion.div>
     </section>
-  );
-}
-
-// Helper Badge for Hero (if not imported)
-function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <span className={`inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900/30 px-3 py-1 text-sm font-medium text-blue-800 dark:text-blue-200 ring-1 ring-inset ring-blue-700/10 dark:ring-blue-400/20 ${className}`}>
-      {children}
-    </span>
   );
 }

@@ -2,45 +2,43 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer, BackToTop } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
+import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
-// import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
+import { CursorTracker } from "@/components/CursorTracker";
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main className="relative min-h-screen selection:bg-zinc-900 selection:text-white dark:selection:bg-blue-500 dark:selection:text-white">
       <Navbar />
 
-      {/* Scroll Spy effect wrapper */}
       <div className="flex flex-col">
         <Hero />
         <About />
+        <Projects />
         <Skills />
         <Experience />
-        <Projects />
-        {/* <Certifications /> */}
         <Contact />
       </div>
 
       <Footer />
       <BackToTop />
 
-      {/* Custom Cursor Glow (Optional Aesthetic) */}
-      <CursorGlow />
+      {/* Subtle Micro-Spotlight */}
+      <SpotlightGlow />
     </main>
   );
 }
 
-function CursorGlow() {
+function SpotlightGlow() {
   return (
     <div
-      className="hidden md:block fixed inset-0 pointer-events-none z-[60] opacity-30 dark:opacity-20"
+      aria-hidden="true"
+      className="hidden md:block fixed inset-0 pointer-events-none z-30 opacity-50 dark:opacity-30 transition-opacity"
       style={{
-        background: `radial-gradient(600px at var(--mouse-x, 0) var(--mouse-y, 0), rgba(59, 130, 246, 0.15), transparent 80%)`,
+        background: `radial-gradient(550px at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(56, 189, 248, 0.12), transparent 75%)`,
       }}
-      id="cursor-glow"
     />
   );
 }

@@ -2,6 +2,7 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  highlight?: string;
   tech: string[];
   tags: string[];
   liveDemo: string;
@@ -13,8 +14,9 @@ export const projects: Project[] = [
   {
     id: "archaeolearn",
     title: "ArchaeoLearn",
-    description: "An interactive archaeology and history learning platform with AI-powered artifact recognition, gamified quizzes, visual timelines, and an immersive exploration interface.",
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "TensorFlow.js", "Socket.IO", "Tailwind CSS", "AWS", "Docker"],
+    description: "History and archaeology learning web platform with client-side artifact recognition via TensorFlow.js, interactive visual timelines, and multiplayer quiz rooms.",
+    highlight: "TensorFlow.js artifact detection · Real-time Socket.IO quiz rooms",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "TensorFlow.js", "Socket.IO", "Tailwind CSS", "Docker"],
     tags: ["MERN Stack", "AI/ML"],
     liveDemo: "https://archeao-learn.vercel.app/",
     github: "https://github.com/Deep-Bhanushali/ArchaeoLearn",
@@ -23,8 +25,9 @@ export const projects: Project[] = [
   {
     id: "farmmart",
     title: "FarmMart",
-    description: "A full-featured e-commerce marketplace connecting local farmers directly with customers. Supports dual user roles, real-time inventory, Stripe payments, and complete order lifecycle management.",
-    tech: ["Next.js 14", "TypeScript", "MongoDB", "Mongoose", "Node.js", "JWT", "Stripe", "Tailwind CSS", "Liveblocks"],
+    description: "Direct-to-consumer farm marketplace connecting local agricultural producers with buyers. Features dual role dashboards, live inventory sync, and Stripe checkout.",
+    highlight: "Dual role auth · Liveblocks inventory · Stripe payment flow",
+    tech: ["Next.js 14", "TypeScript", "MongoDB", "Mongoose", "Node.js", "JWT", "Stripe", "Tailwind CSS"],
     tags: ["MERN Stack", "Next.js"],
     liveDemo: "https://farm-mart-seven.vercel.app/",
     github: "https://github.com/Deep-Bhanushali/FarmMart",
@@ -33,7 +36,8 @@ export const projects: Project[] = [
   {
     id: "rentify",
     title: "Rentify",
-    description: "A comprehensive rental marketplace with product listings, rental request management, Stripe-powered transactions, automated invoice generation, and real-time email + in-app notifications.",
+    description: "Equipment and asset rental platform with custom availability booking, Stripe-powered payment escrow, automated PDF invoicing, and email alerts.",
+    highlight: "Prisma & PostgreSQL schema · Automated invoice generation",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma ORM", "Stripe", "JWT", "Tailwind CSS", "Nodemailer"],
     tags: ["Next.js"],
     liveDemo: "https://rental-management-ten.vercel.app/",
@@ -43,7 +47,8 @@ export const projects: Project[] = [
   {
     id: "oliv-booking",
     title: "Oliv Booking System",
-    description: "A modern booking management system with real-time availability, user-facing reservation flows, and admin controls.",
+    description: "Reservation management platform featuring live seat availability calendars, streamlined customer reservation flows, and administrative oversight.",
+    highlight: "Real-time availability slotting · Admin reservation desk",
     tech: ["Next.js", "Tailwind CSS", "Node.js", "MongoDB"],
     tags: ["MERN Stack", "Next.js"],
     liveDemo: "https://dev-oliv-booking-system.vercel.app",
@@ -53,8 +58,9 @@ export const projects: Project[] = [
   {
     id: "taxlay",
     title: "Taxlay",
-    description: "A tax and financial services platform built for simplicity and ease of use.",
-    tech: ["React", "Next.js", "Tailwind CSS"],
+    description: "Financial advisory and taxation service platform with client inquiry scheduling, service catalog browsing, and structured filing workflows.",
+    highlight: "Service discovery catalog · Responsive client inquiry funnel",
+    tech: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
     tags: ["Next.js"],
     liveDemo: "https://taxlay.com",
     github: "https://github.com/Deep-Bhanushali",
@@ -63,7 +69,8 @@ export const projects: Project[] = [
   {
     id: "mangoadmi",
     title: "MaangoAdmi",
-    description: "A community or marketplace platform focused on local connections and services.",
+    description: "Hyperlocal community marketplace facilitating direct commerce, community notices, and local vendor discovery.",
+    highlight: "REST API architecture · Secure JWT authentication",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
     tags: ["MERN Stack"],
     liveDemo: "https://mango-admi.vercel.app/",

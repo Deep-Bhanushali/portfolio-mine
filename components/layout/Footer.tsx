@@ -3,39 +3,65 @@
 import { motion } from "framer-motion";
 import { Mail, ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { openMailer } from "@/lib/contact";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white dark:bg-[#030712] border-t border-slate-200 dark:border-slate-800 py-12 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="text-center md:text-left">
-            <h3 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 mb-2">
-              Deep Bhanushali
-            </h3>
-            <p className="text-slate-600 dark:text-slate-400 text-sm max-w-xs">
-              Building intelligent, scalable web applications — from idea to deployment.
-            </p>
+    <footer className="border-t border-zinc-200/80 dark:border-[#263044] py-12 transition-colors duration-200 bg-white/50 dark:bg-[#0c1018]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-6 rounded-md bg-zinc-900 dark:bg-blue-500 text-white font-mono text-xs font-bold flex items-center justify-center">
+              DB
+            </span>
+            <div className="text-xs text-zinc-500 dark:text-slate-400">
+              <span className="text-zinc-900 dark:text-white font-medium">Deep Bhanushali</span>
+              <span className="mx-2">•</span>
+              <span>© {currentYear} All rights reserved.</span>
+            </div>
           </div>
 
-          <div className="flex gap-6">
-            <Link href="https://github.com/Deep-Bhanushali" target="_blank" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              <FaGithub size={20} />
-            </Link>
-            <Link href="https://www.linkedin.com/in/deep-bhanushali-73307a341" target="_blank" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              <FaLinkedin size={20} />
-            </Link>
-            <Link href="mailto:bhanushalideep24@gmail.com" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              <Mail size={20} />
-            </Link>
-          </div>
-
-          <div className="text-slate-600 dark:text-slate-400 text-sm">
-            © {currentYear} Built by Deep Bhanushali.
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/Deep-Bhanushali"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+            >
+              <FaGithub size={16} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/deep-bhanushali-73307a341"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+            >
+              <FaLinkedin size={16} />
+            </a>
+            <a
+              href="https://leetcode.com/u/DeepBhanushali24/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode profile"
+              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+            >
+              <SiLeetcode size={16} />
+            </a>
+            <button
+              type="button"
+              onClick={() => openMailer()}
+              aria-label="Send email"
+              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
+            >
+              <Mail size={16} />
+            </button>
           </div>
         </div>
       </div>
@@ -48,14 +74,10 @@ export function BackToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 400);
     };
 
-    window.addEventListener("scroll", toggleVisibility);
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
@@ -66,15 +88,18 @@ export function BackToTop() {
     });
   };
 
+  if (!isVisible) return null;
+
   return (
     <motion.button
-      initial={{ opacity: 0, scale: 0.5 }}
-      animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.5 }}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.8 }}
       onClick={scrollToTop}
-      className="fixed bottom-8 right-8 p-3 rounded-full bg-blue-600 text-white shadow-lg shadow-blue-500/25 z-40 hover:bg-blue-700 transition-colors"
-      aria-label="Back to top"
+      aria-label="Scroll back to top"
+      className="fixed bottom-6 right-6 z-40 p-2.5 rounded-full bg-white dark:bg-[#151b28] border border-zinc-200/90 dark:border-[#263044] text-zinc-600 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white shadow-lg transition-colors cursor-pointer"
     >
-      <ArrowUp size={24} />
+      <ArrowUp size={16} />
     </motion.button>
   );
 }
