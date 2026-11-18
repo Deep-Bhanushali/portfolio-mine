@@ -37,7 +37,11 @@ export function Contact() {
         body: JSON.stringify(data),
       });
 
-      if (!response.ok) throw new Error("Failed to send message");
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to send message");
+      }
 
       toast.success("Message dispatched! I'll get back to you shortly.", {
         duration: 5000,
@@ -52,7 +56,9 @@ export function Contact() {
       formRef.current.reset();
     } catch (error) {
       console.error("Contact Error:", error);
-      toast.error("Could not send message. Please reach out directly via email.", {
+      const errorMessage =
+        error instanceof Error ? error.message : "Could not send message. Please reach out directly via email.";
+      toast.error(errorMessage, {
         duration: 5000,
         position: "bottom-right",
       });
@@ -207,12 +213,13 @@ export function Contact() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-mono text-zinc-500 dark:text-slate-300">
-                    YOUR NAME
+                    YOUR NAME <span className="text-blue-500 dark:text-sky-400">*</span>
                   </label>
                   <input
                     required
                     name="user_name"
                     type="text"
+                    autoComplete="name"
                     placeholder="Alex Morgan"
                     className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/90 dark:border-[#2a364d] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-zinc-900 dark:focus:border-sky-400 transition-colors"
                   />
@@ -220,12 +227,13 @@ export function Contact() {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-mono text-zinc-500 dark:text-slate-300">
-                    EMAIL ADDRESS
+                    EMAIL ADDRESS <span className="text-blue-500 dark:text-sky-400">*</span>
                   </label>
                   <input
                     required
                     name="user_email"
                     type="email"
+                    autoComplete="email"
                     placeholder="alex@company.com"
                     className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/90 dark:border-[#2a364d] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-zinc-900 dark:focus:border-sky-400 transition-colors"
                   />
@@ -237,7 +245,6 @@ export function Contact() {
                   SUBJECT
                 </label>
                 <input
-                  required
                   name="subject"
                   type="text"
                   placeholder="Software Engineering Role / Project Inquiry"
@@ -247,7 +254,7 @@ export function Contact() {
 
               <div className="space-y-1.5">
                 <label className="text-xs font-mono text-zinc-500 dark:text-slate-300">
-                  MESSAGE
+                  MESSAGE <span className="text-blue-500 dark:text-sky-400">*</span>
                 </label>
                 <textarea
                   required
@@ -258,8 +265,12 @@ export function Contact() {
                 />
               </div>
 
-              {/* Anti-bot honeypot field - hidden from users */}
-              <div className="hidden" aria-hidden="true">
+              {/* Anti-bot honeypot field - hidden from human users */}
+              <div
+                className="opacity-0 absolute -z-10 h-0 w-0 overflow-hidden pointer-events-none"
+                aria-hidden="true"
+                tabIndex={-1}
+              >
                 <input
                   type="text"
                   name="website_check"
