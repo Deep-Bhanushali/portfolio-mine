@@ -72,11 +72,11 @@ export function About() {
                   . My engineering focus centers on architecting scalable full-stack applications with clean separation of concerns, robust database schemas, and intuitive interfaces.
                 </p>
                 <p>
-                  Currently interning as a MERN Stack Developer at{" "}
+                  Currently working as an Associate Engineer (MERN Stack) at{" "}
                   <span className="text-zinc-900 dark:text-white font-medium">
                     EnactOn Technologies
                   </span>
-                  , I build production-ready systems, develop custom React hooks, integrate third-party APIs, and deploy software across AWS and Vercel.
+                  , I architect real-time operational dashboards, multi-database workflows (PostgreSQL, Drizzle ORM, Redis, MongoDB), and Agentic QA pipelines for enterprise products like Proposal.biz.
                 </p>
                 <p>
                   Beyond web platforms, I actively experiment with real-time systems, embedded AI, and client-side computer vision models that bring machine learning directly to browser runtimes.
@@ -184,7 +184,7 @@ export function About() {
                 1
               </div>
               <div className="text-xs text-zinc-500 dark:text-slate-400 mt-1">
-                Production Internship
+                Industry Experience
               </div>
             </div>
             <div>

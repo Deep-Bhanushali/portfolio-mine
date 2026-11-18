@@ -3,13 +3,13 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {
-  title: "Deep Bhanushali — Software Engineer & AI Integrator",
-  description: "Full-stack developer building scalable web applications and applied AI solutions with Next.js, Node.js, and TypeScript.",
-  keywords: ["Deep Bhanushali", "Software Engineer", "Full Stack Developer", "Next.js", "React", "Node.js", "AI/ML", "TypeScript"],
+  title: "Deep Bhanushali — Software Engineer & Full Stack Developer",
+  description: "Associate Software Engineer specializing in scalable full-stack web applications, real-time operational dashboards, and applied AI workflows.",
+  keywords: ["Deep Bhanushali", "Software Engineer", "Associate Engineer", "Full Stack Developer", "Next.js", "React", "Node.js", "PostgreSQL", "Drizzle ORM", "TypeScript", "Redis"],
   authors: [{ name: "Deep Bhanushali" }],
   openGraph: {
-    title: "Deep Bhanushali — Software Engineer",
-    description: "Full-stack developer building scalable web applications and applied AI solutions.",
+    title: "Deep Bhanushali — Software Engineer & Full Stack Developer",
+    description: "Associate Software Engineer specializing in scalable full-stack web applications, real-time operational dashboards, and applied AI workflows.",
     url: "https://deepbhanushali.com",
     siteName: "Deep Bhanushali Portfolio",
     locale: "en_US",

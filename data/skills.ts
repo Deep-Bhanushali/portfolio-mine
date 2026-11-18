@@ -1,6 +1,18 @@
 import { IconType } from "react-icons";
 import { FaAws } from "react-icons/fa";
-import { SiFramer, SiVercel, SiPostman, SiGooglecloud } from "react-icons/si";
+import {
+  SiFramer,
+  SiVercel,
+  SiPostman,
+  SiGooglecloud,
+  SiRedis,
+  SiDrizzle,
+  SiZod,
+  SiVitest,
+  SiCypress,
+  SiSentry,
+  SiRedux,
+} from "react-icons/si";
 
 export interface Skill {
   name: string;
@@ -14,57 +26,68 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "Programming Languages",
+    category: "Languages & Core",
     skills: [
-      { name: "Java", icon: "devicon-java-plain" },
-      { name: "Python", icon: "devicon-python-plain" },
-      { name: "JavaScript", icon: "devicon-javascript-plain" },
       { name: "TypeScript", icon: "devicon-typescript-plain" },
+      { name: "JavaScript", icon: "devicon-javascript-plain" },
+      { name: "Python", icon: "devicon-python-plain" },
       { name: "HTML5", icon: "devicon-html5-plain" },
       { name: "CSS3", icon: "devicon-css3-plain" },
+      { name: "Java", icon: "devicon-java-plain" },
     ],
   },
   {
-    category: "Frontend",
+    category: "Frontend & Dashboards",
     skills: [
       { name: "React.js", icon: "devicon-react-original" },
       { name: "Next.js", icon: "devicon-nextjs-plain" },
-      { name: "Three.js", icon: "devicon-threejs-original" },
+      { name: "Redux", icon: SiRedux },
       { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain" },
       { name: "Framer Motion", icon: SiFramer },
+      { name: "React Hooks", icon: "devicon-react-original" },
     ],
   },
   {
-    category: "Backend & Databases",
+    category: "Backend & APIs",
     skills: [
       { name: "Node.js", icon: "devicon-nodejs-plain" },
       { name: "Express.js", icon: "devicon-express-original" },
+      { name: "RESTful APIs", icon: "devicon-nodejs-plain" },
+      { name: "Redis Caching", icon: SiRedis },
+      { name: "Zod Validation", icon: SiZod },
+      { name: "WebSockets", icon: "devicon-socketio-original" },
+    ],
+  },
+  {
+    category: "Database & Data Modeling",
+    skills: [
+      { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
+      { name: "Drizzle ORM", icon: SiDrizzle },
+      { name: "Prisma ORM", icon: "devicon-prisma-original" },
       { name: "MongoDB", icon: "devicon-mongodb-plain" },
       { name: "MySQL", icon: "devicon-mysql-plain" },
-      { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
-      { name: "Prisma", icon: "devicon-prisma-original" },
     ],
   },
   {
-    category: "AI/ML Frameworks",
+    category: "AI, Automation & QA",
     skills: [
-      { name: "TensorFlow", icon: "devicon-tensorflow-original" },
-      { name: "Keras", icon: "devicon-keras-plain" },
+      { name: "Agentic QA", icon: SiVitest },
+      { name: "Vitest", icon: SiVitest },
+      { name: "Cypress", icon: SiCypress },
+      { name: "TensorFlow.js", icon: "devicon-tensorflow-original" },
       { name: "PyTorch", icon: "devicon-pytorch-original" },
-      { name: "OpenCV", icon: "devicon-opencv-plain" },
     ],
   },
   {
-    category: "Tools & Platforms",
+    category: "Cloud, DevOps & Tools",
     skills: [
-      { name: "Git", icon: "devicon-git-plain" },
-      { name: "GitHub", icon: "devicon-github-original" },
       { name: "Docker", icon: "devicon-docker-plain" },
+      { name: "Sentry", icon: SiSentry },
       { name: "Postman", icon: SiPostman },
-      { name: "VS Code", icon: "devicon-vscode-plain" },
       { name: "Vercel", icon: SiVercel },
-      { name: "AWS", icon: FaAws },
       { name: "GCP", icon: SiGooglecloud },
+      { name: "AWS", icon: FaAws },
+      { name: "Git & GitHub", icon: "devicon-github-original" },
     ],
   },
 ];

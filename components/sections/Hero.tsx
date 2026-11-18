@@ -84,7 +84,7 @@ export function Hero() {
             transition={{ duration: 0.4, delay: 0.2 }}
             className="text-xl sm:text-2xl text-zinc-600 dark:text-zinc-300 font-normal leading-relaxed"
           >
-            Software engineer building scalable web applications and applied machine learning systems.
+            Full Stack Engineer building scalable web applications, internal tools, and real-time systems.
           </motion.p>
 
           <motion.p
@@ -93,10 +93,9 @@ export function Hero() {
             transition={{ duration: 0.4, delay: 0.25 }}
             className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed pt-1"
           >
-            Currently interning as a MERN Stack Developer at{" "}
+            Working as an Associate Engineer (MERN Stack) at{" "}
             <span className="text-zinc-900 dark:text-zinc-200 font-medium">EnactOn Technologies</span>,
-            focusing on production React/Next.js architectures, secure REST APIs, and embedded AI integrations.
-            Graduating from Parul University with AI specialization (8.63 CGPA).
+            building operational dashboards, multi-database architectures (PostgreSQL, Drizzle ORM, Redis, MongoDB), and Agentic QA automation workflows. Specializing in AI at Parul University (8.63 CGPA).
           </motion.p>
         </div>
 
@@ -223,15 +222,15 @@ export function Hero() {
                 EnactOn Technologies
               </h4>
               <p className="text-xs text-blue-600 dark:text-sky-400 font-mono mt-0.5">
-                MERN Stack Developer Intern
+                MERN Stack Developer (Associate Engineer)
               </p>
               <p className="text-xs text-zinc-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Building full-stack customer portals, custom React hooks, and secure microservices.
+                Building operational dashboards, Drizzle ORM schemas, and automated Agentic QA workflows.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {["React", "Node.js", "Express", "MongoDB", "AWS"].map((tag) => (
+              {["React", "Node.js", "PostgreSQL", "Drizzle", "Redis", "MongoDB"].map((tag) => (
                 <span
                   key={tag}
                   className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-[#1a2234] text-zinc-600 dark:text-slate-300 border border-zinc-200/60 dark:border-[#2a364d]"
@@ -271,10 +270,10 @@ export function Hero() {
                 <div className="space-y-1 text-zinc-700 dark:text-slate-200">
                   <div><span className="text-blue-600 dark:text-sky-400">$</span> core_stack:</div>
                   <div className="pl-3 text-[11px] text-zinc-500 dark:text-slate-300">
-                    &bull; Next.js 16 · React 19 · TS<br />
-                    &bull; Node.js · Express · Prisma<br />
-                    &bull; MongoDB · PostgreSQL · Stripe<br />
-                    &bull; TensorFlow.js · WebSockets
+                    &bull; React 19 · Next.js · TypeScript<br />
+                    &bull; Node.js · Express · PostgreSQL · Drizzle<br />
+                    &bull; Redis · MongoDB · Zod · Docker<br />
+                    &bull; Vitest · Playwright · Sentry · Agentic QA
                   </div>
                 </div>
               )}
