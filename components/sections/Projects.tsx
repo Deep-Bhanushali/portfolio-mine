@@ -1,176 +1,294 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { projects } from "@/data/projects";
+import { motion } from "framer-motion";
+import { projects, Project } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/Badge";
-import { ArrowUpRight, ExternalLink, Globe } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import Image from "next/image";
 
-const categories = ["All", "MERN Stack", "AI/ML", "Next.js"];
+const CATEGORIES = ["All", "MERN Stack", "Next.js", "AI/ML"];
 
 export function Projects() {
-  const [filter, setFilter] = useState("All");
+  const [selectedTag, setSelectedTag] = useState("All");
 
-  const filteredProjects = projects.filter(
-    (project) => filter === "All" || project.tags.includes(filter)
-  );
+  const filteredProjects =
+    selectedTag === "All"
+      ? projects
+      : projects.filter((p) => p.tags.includes(selectedTag));
 
   return (
-    <section id="projects" className="py-24 border-t border-zinc-200/80 dark:border-[#263044]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <SectionHeader
-            tag="02 // WORK"
-            title="Featured Projects"
-            subtitle="Selected production-ready applications, marketplaces, and machine learning platforms."
-            className="mb-0"
-          />
+    <section id="projects" className="py-20 lg:py-24 border-b-2 border-ink bg-paper">
+      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-14">
+        <SectionHeader
+          tag="SECTION 01 / FOLIO REPERTOIRE"
+          title="Selected Work"
+          subtitle="Production full-stack platforms, real-time operational dashboards, and applied ML deployments built for speed, precision, and scale."
+          accent="ultramarine"
+        />
 
-          {/* Segmented Filter Pill Bar */}
-          <div className="inline-flex p-1 rounded-full bg-zinc-100 dark:bg-[#151b28] border border-zinc-200/80 dark:border-[#263044] self-start md:self-auto">
-            {categories.map((category) => {
-              const active = filter === category;
-              return (
-                <button
-                  key={category}
-                  onClick={() => setFilter(category)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                    active
-                      ? "text-zinc-950 dark:text-white font-semibold"
-                      : "text-zinc-600 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="filter-bubble"
-                      className="absolute inset-0 bg-white dark:bg-[#253046] rounded-full shadow-sm"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{category}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-10">
+          {CATEGORIES.map((tag) => {
+            const active = selectedTag === tag;
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setSelectedTag(tag)}
+                className={`px-4 py-2 rounded-lg font-mono text-xs font-bold uppercase tracking-wider border-2 border-ink transition-all cursor-pointer ${
+                  active
+                    ? "bg-ink text-paper shadow-[3px_3px_0px_0px_#FF6157]"
+                    : "bg-paper text-ink hover:bg-paper-tint"
+                }`}
+              >
+                {tag}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Projects Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, idx) => (
-              <motion.article
+        {/* Alternating 70/30 Editorial Grid:
+            Row 1: [70% Wide, 30% Small]
+            Row 2: [30% Small, 70% Wide]
+            Row 3: [70% Wide, 30% Small] */}
+        <div className="grid grid-cols-1 lg:grid-cols-10 gap-8 items-stretch">
+          {filteredProjects.map((project, index) => {
+            const row = Math.floor(index / 2);
+            const posInRow = index % 2;
+            const isLoneLast =
+              index === filteredProjects.length - 1 &&
+              filteredProjects.length % 2 === 1;
+            const isWide =
+              isLoneLast || (row % 2 === 0 ? posInRow === 0 : posInRow === 1);
+
+            return isWide ? (
+              <EditorialWideCard
                 key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="group/item card-modern card-modern-hover rounded-2xl overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  {/* Window Chrome Header */}
-                  <div className="px-4 py-3 border-b border-zinc-100 dark:border-[#263044] flex items-center justify-between text-xs text-zinc-400">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 dark:bg-slate-700" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 dark:bg-slate-700" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 dark:bg-slate-700" />
-                    </div>
-                    <div className="font-mono text-[11px] text-zinc-400 dark:text-slate-400 truncate max-w-[200px]">
-                      {project.liveDemo.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-[#1a2234] text-zinc-600 dark:text-slate-300 border border-transparent dark:border-[#2a364d]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Project Screenshot / Visual */}
-                  <div className="relative h-52 sm:h-56 w-full bg-zinc-100 dark:bg-[#151b28] overflow-hidden">
-                    {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover object-top group-hover/item:scale-[1.03] transition-transform duration-500 ease-out"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center font-mono text-xs text-zinc-400">
-                        {project.title}
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="p-6">
-                    <div className="flex items-baseline justify-between gap-2 mb-2">
-                      <h3 className="text-xl font-bold text-zinc-950 dark:text-white tracking-tight group-hover/item:text-blue-600 dark:group-hover/item:text-sky-400 transition-colors">
-                        {project.title}
-                      </h3>
-                    </div>
-
-                    <p className="text-sm text-zinc-600 dark:text-slate-300 leading-relaxed mb-4">
-                      {project.description}
-                    </p>
-
-                    {project.highlight && (
-                      <div className="mb-5 p-2.5 rounded-lg bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d] text-xs font-mono text-zinc-600 dark:text-slate-200">
-                        <span className="text-blue-600 dark:text-sky-400 font-semibold">&bull; </span>
-                        {project.highlight}
-                      </div>
-                    )}
-
-                    {/* Tech Stack Chips */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-[#1a2234] text-zinc-600 dark:text-slate-300 border border-zinc-200/60 dark:border-[#2a364d]"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Action Links */}
-                <div className="px-6 py-4 bg-zinc-50/70 dark:bg-[#121722]/90 border-t border-zinc-100 dark:border-[#263044] flex items-center justify-between text-xs font-medium">
-                  <a
-                    href={project.liveDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-zinc-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-semibold"
-                  >
-                    <Globe size={13} />
-                    <span>Live Preview</span>
-                    <ArrowUpRight size={13} />
-                  </a>
-
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-                  >
-                    <FaGithub size={13} />
-                    <span>Source Code</span>
-                  </a>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                project={project}
+                index={index}
+                fullWidth={isLoneLast}
+              />
+            ) : (
+              <EditorialTallCard
+                key={project.id}
+                project={project}
+                index={index}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
+  );
+}
+
+function ProjectPreview({
+  project,
+  aspectClass,
+  showSysId = false,
+}: {
+  project: Project;
+  aspectClass: string;
+  showSysId?: boolean;
+}) {
+  return (
+    <div className={`relative overflow-hidden ${aspectClass} bg-ink/5 border-b-2 border-ink`}>
+      {project.image && (
+        <img
+          src={project.image}
+          alt={`${project.title} preview`}
+          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+        />
+      )}
+      {showSysId && (
+        <div className="absolute top-4 left-4 font-mono text-[10px] font-bold bg-ink/90 text-paper px-2.5 py-1 rounded border border-paper/20 uppercase z-10">
+          SYS·ID: {project.id}
+        </div>
+      )}
+      <a
+        href={project.liveDemo}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute inset-0 bg-ink/75 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center z-20"
+      >
+        <span className="w-11 h-11 rounded-full bg-coral text-white flex items-center justify-center mb-3 shadow-[2px_2px_0px_0px_#ffffff]">
+          <ArrowUpRight size={18} />
+        </span>
+        <span className="px-4 py-2 bg-paper text-ink font-mono text-xs font-bold uppercase tracking-widest rounded-md border border-ink shadow-[2px_2px_0px_0px_#FF6157]">
+          Open Live Demo
+        </span>
+      </a>
+    </div>
+  );
+}
+
+function EditorialWideCard({
+  project,
+  index,
+  fullWidth = false,
+}: {
+  project: Project;
+  index: number;
+  fullWidth?: boolean;
+}) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: (index % 2) * 0.06 }}
+      className={`col-span-1 ${
+        fullWidth ? "lg:col-span-10" : "lg:col-span-7"
+      } group relative bg-paper-tint rounded-3xl border-2 border-ink overflow-hidden shadow-[6px_6px_0px_0px_#171719] hover:shadow-[10px_10px_0px_0px_#171719] transition-all duration-300 flex flex-col justify-between`}
+    >
+      <div>
+        <div className="px-6 py-3 bg-paper border-b-2 border-ink flex flex-wrap justify-between items-center gap-2 font-mono text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 bg-ultramarine rounded-full" />
+            <span className="font-bold text-ink uppercase tracking-wider">
+              PROJECT NO. {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="text-ink/40">/ {project.tags.join(" · ")}</span>
+          </div>
+          <span className="px-2 py-0.5 bg-ultramarine/10 text-ultramarine font-bold rounded border border-ultramarine/30 text-[10px] uppercase">
+            {index === 0 ? "Featured Build" : project.tags[0]}
+          </span>
+        </div>
+
+        <ProjectPreview
+          project={project}
+          aspectClass="aspect-[16/9]"
+          showSysId
+        />
+      </div>
+
+      <div className="p-6 sm:p-8 bg-paper flex-1 flex flex-col justify-between">
+        <div>
+          <div className="flex flex-wrap justify-between items-start gap-4">
+            <div>
+              <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-ink group-hover:text-ultramarine transition-colors">
+                {project.title}
+              </h3>
+              {project.highlight && (
+                <p className="font-mono text-xs text-ink-muted uppercase tracking-wider mt-1">
+                  {project.highlight}
+                </p>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub`}
+                className="p-2.5 border-2 border-ink rounded-lg bg-paper hover:bg-paper-tint text-ink transition-colors"
+              >
+                <FaGithub size={16} />
+              </a>
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-ink text-paper font-mono text-xs font-bold uppercase rounded-lg hover:bg-ultramarine transition-colors"
+              >
+                <span>Live Demo</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </div>
+
+          <p className="text-ink/80 text-sm mt-4 leading-relaxed max-w-2xl">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="mt-6 pt-4 border-t border-ink/15 flex flex-wrap items-center gap-2 font-mono text-xs">
+          <span className="text-ink-muted">Stack:</span>
+          {project.tech.map((t) => (
+            <span
+              key={t}
+              className="px-2 py-0.5 bg-paper-tint border border-ink/20 rounded text-[11px] font-semibold text-ink"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+function EditorialTallCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: (index % 2) * 0.08 }}
+      className="col-span-1 lg:col-span-3 group relative bg-paper-tint rounded-3xl border-2 border-ink overflow-hidden shadow-[6px_6px_0px_0px_#171719] hover:shadow-[10px_10px_0px_0px_#171719] transition-all duration-300 flex flex-col justify-between"
+    >
+      <div>
+        <div className="px-6 py-3 bg-paper border-b-2 border-ink flex justify-between items-center font-mono text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 bg-coral rounded-full" />
+            <span className="font-bold text-ink uppercase tracking-wider">
+              PROJECT NO. {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded border border-emerald-300 text-[10px] uppercase">
+            {project.tags[0]}
+          </span>
+        </div>
+
+        <ProjectPreview
+          project={project}
+          aspectClass="aspect-[4/3]"
+        />
+      </div>
+
+      <div className="p-6 bg-paper flex-1 flex flex-col justify-between">
+        <div>
+          <h3 className="font-display text-2xl uppercase tracking-tight text-ink group-hover:text-coral transition-colors">
+            {project.title}
+          </h3>
+          {project.highlight && (
+            <p className="font-mono text-[11px] text-ink-muted uppercase tracking-wider mt-1">
+              {project.highlight}
+            </p>
+          )}
+          <p className="text-ink/80 text-sm mt-3 leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-ink/15 space-y-4">
+          <div className="font-mono text-xs text-ink font-semibold">
+            {project.tech.slice(0, 5).join(" • ")}
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <a
+              href={project.liveDemo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-ink text-paper font-mono text-xs font-bold uppercase rounded-lg hover:bg-coral transition-colors"
+            >
+              <span>Live Demo</span>
+              <ArrowUpRight size={13} />
+            </a>
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border-2 border-ink rounded-lg font-mono text-xs font-bold text-ink hover:bg-paper-tint transition-colors"
+            >
+              <FaGithub size={14} />
+              <span>Code</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </motion.article>
   );
 }

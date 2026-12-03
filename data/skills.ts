@@ -1,5 +1,6 @@
 import { IconType } from "react-icons";
 import { FaAws } from "react-icons/fa";
+import { ShieldCheck, KeyRound, Lock } from "lucide-react";
 import {
   SiFramer,
   SiVercel,
@@ -12,6 +13,7 @@ import {
   SiCypress,
   SiSentry,
   SiRedux,
+  SiFirebase,
 } from "react-icons/si";
 
 export interface Skill {
@@ -29,11 +31,11 @@ export const skillCategories: SkillCategory[] = [
     category: "Languages & Core",
     skills: [
       { name: "TypeScript", icon: "devicon-typescript-plain" },
-      { name: "JavaScript", icon: "devicon-javascript-plain" },
+      { name: "JavaScript (ES6+)", icon: "devicon-javascript-plain" },
       { name: "Python", icon: "devicon-python-plain" },
       { name: "HTML5", icon: "devicon-html5-plain" },
       { name: "CSS3", icon: "devicon-css3-plain" },
-      { name: "Java", icon: "devicon-java-plain" },
+      { name: "DSA & OOP", icon: "devicon-java-plain" },
     ],
   },
   {
@@ -59,7 +61,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: "Database & Data Modeling",
+    category: "Database & Modeling",
     skills: [
       { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
       { name: "Drizzle ORM", icon: SiDrizzle },
@@ -69,13 +71,14 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: "AI, Automation & QA",
+    category: "Security, AI & QA",
     skills: [
-      { name: "Agentic QA", icon: SiVitest },
-      { name: "Vitest", icon: SiVitest },
+      { name: "JWT & OAuth2", icon: KeyRound },
+      { name: "RBAC & bcrypt", icon: Lock },
+      { name: "Agentic QA", icon: ShieldCheck },
+      { name: "Vitest & Playwright", icon: SiVitest },
       { name: "Cypress", icon: SiCypress },
       { name: "TensorFlow.js", icon: "devicon-tensorflow-original" },
-      { name: "PyTorch", icon: "devicon-pytorch-original" },
     ],
   },
   {
@@ -85,9 +88,10 @@ export const skillCategories: SkillCategory[] = [
       { name: "Sentry", icon: SiSentry },
       { name: "Postman", icon: SiPostman },
       { name: "Vercel", icon: SiVercel },
-      { name: "GCP", icon: SiGooglecloud },
+      { name: "GCP & Firebase", icon: SiGooglecloud },
       { name: "AWS", icon: FaAws },
-      { name: "Git & GitHub", icon: "devicon-github-original" },
+      { name: "Git & CI/CD", icon: "devicon-github-original" },
+      { name: "Firebase", icon: SiFirebase },
     ],
   },
 ];

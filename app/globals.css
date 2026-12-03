@@ -1,14 +1,20 @@
+@import url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css");
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-paper: #F6F1E9;
+  --color-paper-tint: #EFE9DE;
+  --color-paper-border: #DFD7C8;
+  --color-ink: #171719;
+  --color-ink-muted: #585860;
+  --color-coral: #FF6157;
+  --color-coral-dark: #E0473D;
+  --color-ultramarine: #2647F1;
+  --color-ultramarine-dark: #1C37C5;
 
-@theme {
-  --color-canvas-dark: #0b0f17;
-  --color-surface-dark: #151b28;
-  --color-surface-elevated: #1a2234;
-  --color-border-dark: #263044;
-  --color-accent-blue: #38bdf8;
-  --color-accent-indigo: #818cf8;
+  --font-display: var(--font-display), sans-serif;
+  --font-sans: var(--font-sans), sans-serif;
+  --font-mono: var(--font-mono), monospace;
 }
 
 @layer base {
@@ -18,62 +24,78 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
+
   body {
-    @apply bg-[#fafafa] dark:bg-[#0b0f17] text-zinc-900 dark:text-slate-100 transition-colors duration-200 selection:bg-zinc-900 selection:text-white dark:selection:bg-blue-500 dark:selection:text-white;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
   }
 
   ::selection {
-    background-color: rgba(56, 189, 248, 0.25);
-    color: inherit;
+    background-color: var(--color-coral);
+    color: #ffffff;
   }
 }
 
 @layer utilities {
-  /* Crisp Subtle Technical Dot Grid */
-  .bg-grid-pattern {
-    background-size: 28px 28px;
-    background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+  .halftone-overlay {
+    background-image: radial-gradient(rgba(23, 23, 25, 0.16) 1.5px, transparent 1.5px);
+    background-size: 8px 8px;
   }
 
-  .dark .bg-grid-pattern {
-    background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  .grid-lines {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(23, 23, 25, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 23, 25, 0.05) 1px, transparent 1px);
   }
 
-  /* Luminous, Layered Modern Card with Visible Separation */
-  .card-modern {
-    @apply bg-white/90 dark:bg-[#141a27]/90 backdrop-blur-md border border-zinc-200/90 dark:border-[#263044] shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)];
+  .editorial-card {
+    background-color: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    box-shadow: 6px 6px 0px 0px var(--color-ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .card-modern-hover {
-    @apply transition-all duration-300 hover:border-zinc-400/80 dark:hover:border-[#384661] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:hover:shadow-[0_8px_30px_rgba(56,189,248,0.08)] dark:hover:bg-[#182030];
+  .editorial-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px 0px var(--color-ink);
   }
 
-  /* Inner Surface Layer for Sub-cards / Code blocks */
-  .surface-nested {
-    @apply bg-zinc-50 dark:bg-[#1a2234] border border-zinc-200/60 dark:border-[#2a364d];
+  .stamp-rotate {
+    transform: rotate(-7deg);
   }
 
-  /* Ambient Glow effects */
-  .ambient-glow-blue {
-    background: radial-gradient(500px circle at center, rgba(56, 189, 248, 0.15), transparent 70%);
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
 
-  .ambient-glow-purple {
-    background: radial-gradient(500px circle at center, rgba(129, 140, 248, 0.12), transparent 70%);
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
   }
 }
 
-/* Custom Minimal Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--color-paper-tint);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-zinc-300 dark:bg-slate-700/80 rounded-full hover:bg-zinc-400 dark:hover:bg-slate-600 transition-colors;
+  background: var(--color-ink);
+  border-radius: 0px;
 }

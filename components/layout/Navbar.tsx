@@ -1,154 +1,143 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
-import { useTheme } from "next-themes";
 import Link from "next/link";
+import { ArrowRight, Menu, X } from "lucide-react";
 
-const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
-  { name: "Certifications", href: "#certifications" },
-  { name: "Contact", href: "#contact" },
+const navItems = [
+  { num: "01.", label: "Work", href: "#projects", accent: "text-coral" },
+  { num: "02.", label: "About", href: "#about", accent: "text-ultramarine" },
+  { num: "03.", label: "Stack", href: "#skills", accent: "text-coral" },
+  { num: "04.", label: "Experience", href: "#experience", accent: "text-ultramarine" },
+  { num: "05.", label: "Contact", href: "#contact", accent: "text-coral" },
 ];
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const [currentTime, setCurrentTime] = useState("IST");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    const handleScroll = () => {
-      const sections = navLinks.map((link) => link.href.substring(1));
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section);
-        if (element && element.getBoundingClientRect().top < 200) {
-          setActiveSection(`#${section}`);
-          break;
-        }
-      }
+    const updateTime = () => {
+      const now = new Date();
+      setCurrentTime(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(now)
+      );
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
   }, []);
 
-  if (!mounted) return null;
-
   return (
-    <header className="fixed top-4 sm:top-6 inset-x-0 mx-auto z-50 w-[calc(100%-2rem)] max-w-3xl pointer-events-none">
-      <nav className="pointer-events-auto bg-white/85 dark:bg-[#131926]/90 backdrop-blur-xl border border-zinc-200/90 dark:border-[#263044] rounded-full px-4 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all">
-        <div className="flex items-center justify-between">
-          {/* Logo / Monogram */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 group py-1 pl-1"
-          >
-            <span className="w-6 h-6 rounded-md bg-zinc-900 dark:bg-blue-500 text-white font-mono text-xs font-bold flex items-center justify-center transition-transform group-hover:scale-105">
-              DB
-            </span>
-            <span className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-white hidden sm:inline-block">
+    <>
+      {/* Top Announcement / Folio Header Grid */}
+      <div className="hidden md:flex border-b border-ink/20 px-6 sm:px-8 lg:px-14 py-2 bg-paper text-ink font-mono text-[11px] uppercase tracking-wider justify-between items-center">
+        <div className="flex items-center gap-4 lg:gap-6">
+          <span className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            Available for full-stack roles &amp; select contracts
+          </span>
+          <span className="text-ink/40">|</span>
+          <span className="text-ink/60">Vol. 03 — Editorial Engineering Portfolio</span>
+        </div>
+        <div className="flex items-center gap-4 lg:gap-6">
+          <span className="text-ink/70">Vadodara, IN (IST · {currentTime})</span>
+          <span className="text-ink/40 hidden xl:inline">|</span>
+          <span className="font-bold text-coral hidden xl:inline">
+            Core Stack: TypeScript / Next.js / PostgreSQL / AI
+          </span>
+        </div>
+      </div>
+
+      {/* Primary Sticky Navigation */}
+      <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b-2 border-ink">
+        <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-14 h-20 flex items-center justify-between gap-4">
+          {/* Wordmark */}
+          <Link href="#hero" className="group flex items-baseline gap-2.5 shrink-0">
+            <span className="font-display text-xl sm:text-2xl tracking-tighter text-ink uppercase group-hover:text-coral transition-colors">
               Deep Bhanushali
+            </span>
+            <span className="font-mono text-xs text-ink-muted uppercase tracking-widest hidden sm:inline-block">
+              / 01·Eng
             </span>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-1 bg-zinc-100/80 dark:bg-[#1a2234]/90 p-1 rounded-full border border-zinc-200/60 dark:border-[#2a364d]">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`relative px-3 py-1 text-xs font-medium rounded-full transition-colors ${
-                    isActive
-                      ? "text-zinc-950 dark:text-white font-semibold"
-                      : "text-zinc-600 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="active-pill"
-                      className="absolute inset-0 bg-white dark:bg-[#253046] rounded-full shadow-sm"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.name}</span>
-                </Link>
-              );
-            })}
-          </div>
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-1 font-mono text-xs xl:text-sm tracking-tight font-semibold">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="px-4 py-2 hover:bg-ink hover:text-paper rounded-full transition-all flex items-center gap-1.5 group"
+              >
+                <span className={`${item.accent} group-hover:text-coral`}>{item.num}</span>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
 
-          {/* Actions: Theme Toggle & Resume */}
-          <div className="flex items-center gap-2">
+          {/* Action Buttons */}
+          <div className="flex items-center gap-3">
+            <a
+              href="#contact"
+              className="hidden xl:flex items-center gap-2 font-mono text-xs font-bold text-ink uppercase tracking-wider px-3.5 py-2 border border-ink/25 rounded-md hover:border-ink transition-colors"
+            >
+              <span className="w-1.5 h-1.5 bg-ultramarine rounded-full" />
+              Let&apos;s Talk
+            </a>
             <a
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white px-2.5 py-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors"
+              className="group inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider font-bold px-4 sm:px-5 py-2.5 bg-ink text-paper rounded-md transition-all hover:bg-coral shadow-[3px_3px_0px_0px_#171719]"
             >
-              Resume <ArrowUpRight size={13} />
+              <span className="flex items-center gap-2">
+                Resume
+                <ArrowRight
+                  size={14}
+                  className="group-hover:translate-x-0.5 transition-transform"
+                />
+              </span>
             </a>
 
+            {/* Mobile Menu Toggle */}
             <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              aria-label="Toggle theme"
-              className="p-1.5 rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle menu"
+              className="lg:hidden p-2 border-2 border-ink rounded-md bg-paper text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
             >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle navigation menu"
-              className="md:hidden p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-            >
-              {isOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
-      </nav>
 
-      {/* Mobile Drawer Dropdown */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.15 }}
-            className="pointer-events-auto mt-2 md:hidden bg-white/95 dark:bg-[#131926]/95 backdrop-blur-xl border border-zinc-200/90 dark:border-[#263044] rounded-2xl p-4 shadow-xl"
-          >
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="px-3 py-2 text-sm font-medium rounded-lg text-zinc-700 dark:text-slate-200 hover:bg-zinc-100 dark:hover:bg-[#1a2234] hover:text-zinc-950 dark:hover:text-white transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <div className="pt-2 mt-1 border-t border-zinc-100 dark:border-[#263044] flex justify-between items-center px-3">
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  className="text-xs font-medium text-blue-600 dark:text-blue-400 flex items-center gap-1 py-1"
-                >
-                  View Resume <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </div>
-          </motion.div>
+        {/* Mobile Drawer (overlay, does not push page content down) */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden absolute left-0 right-0 top-full z-50 border-t-2 border-b-2 border-ink bg-paper px-6 py-5 space-y-2 shadow-md">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between py-2.5 px-3 font-mono text-sm font-bold border-b border-ink/10 last:border-b-0 hover:bg-paper-tint rounded-md"
+              >
+                <span className="flex items-center gap-2">
+                  <span className={item.accent}>{item.num}</span>
+                  <span>{item.label}</span>
+                </span>
+                <ArrowRight size={14} className="text-ink-muted" />
+              </a>
+            ))}
+          </div>
         )}
-      </AnimatePresence>
-    </header>
+      </header>
+    </>
   );
 }

@@ -1,38 +1,41 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, ArrowUp } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import { useEffect, useState } from "react";
-import Link from "next/link";
 import { openMailer } from "@/lib/contact";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-zinc-200/80 dark:border-[#263044] py-12 transition-colors duration-200 bg-white/50 dark:bg-[#0c1018]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+    <footer className="bg-ink text-paper border-t-2 border-ink py-10">
+      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-14">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-paper/15">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-6 rounded-md bg-zinc-900 dark:bg-blue-500 text-white font-mono text-xs font-bold flex items-center justify-center">
+            <span className="w-8 h-8 rounded-md bg-coral text-white font-display text-sm flex items-center justify-center border border-paper/30">
               DB
             </span>
-            <div className="text-xs text-zinc-500 dark:text-slate-400">
-              <span className="text-zinc-900 dark:text-white font-medium">Deep Bhanushali</span>
-              <span className="mx-2">•</span>
-              <span>© {currentYear} All rights reserved.</span>
+            <div className="font-mono text-xs text-paper/80">
+              <span className="text-paper font-bold uppercase tracking-wider">
+                Deep Bhanushali
+              </span>
+              <span className="mx-2 text-paper/40">•</span>
+              <span className="text-paper/60">
+                Full-Stack &amp; AI Systems Engineer
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <a
               href="https://github.com/Deep-Bhanushali"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+              className="p-2.5 rounded-md bg-paper/5 hover:bg-coral text-paper border border-paper/15 transition-colors"
             >
               <FaGithub size={16} />
             </a>
@@ -41,7 +44,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+              className="p-2.5 rounded-md bg-paper/5 hover:bg-ultramarine text-paper border border-paper/15 transition-colors"
             >
               <FaLinkedin size={16} />
             </a>
@@ -50,7 +53,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LeetCode profile"
-              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+              className="p-2.5 rounded-md bg-paper/5 hover:bg-coral text-paper border border-paper/15 transition-colors"
             >
               <SiLeetcode size={16} />
             </a>
@@ -58,10 +61,20 @@ export function Footer() {
               type="button"
               onClick={() => openMailer()}
               aria-label="Send email"
-              className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
+              className="p-2.5 rounded-md bg-paper/5 hover:bg-ultramarine text-paper border border-paper/15 transition-colors cursor-pointer"
             >
               <Mail size={16} />
             </button>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center font-mono text-xs text-paper/50 gap-3">
+          <div>
+            &copy; {currentYear} Deep Bhanushali. All systems operational.
+          </div>
+          <div className="flex items-center gap-4">
+            <span>COLOPHON: ARCHIVO BLACK &bull; PLUS JAKARTA SANS &bull; SPACE MONO</span>
+            <span className="text-coral font-bold">{currentYear} ED.</span>
           </div>
         </div>
       </div>
@@ -76,17 +89,9 @@ export function BackToTop() {
     const toggleVisibility = () => {
       setIsVisible(window.scrollY > 400);
     };
-
     window.addEventListener("scroll", toggleVisibility, { passive: true });
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
 
   if (!isVisible) return null;
 
@@ -94,10 +99,9 @@ export function BackToTop() {
     <motion.button
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.8 }}
-      onClick={scrollToTop}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Scroll back to top"
-      className="fixed bottom-6 right-6 z-40 p-2.5 rounded-full bg-white dark:bg-[#151b28] border border-zinc-200/90 dark:border-[#263044] text-zinc-600 dark:text-slate-300 hover:text-zinc-950 dark:hover:text-white shadow-lg transition-colors cursor-pointer"
+      className="fixed bottom-6 right-6 z-40 p-3 rounded-xl bg-coral text-white border-2 border-ink shadow-[3px_3px_0px_0px_#171719] hover:bg-ink hover:text-paper transition-colors cursor-pointer"
     >
       <ArrowUp size={16} />
     </motion.button>

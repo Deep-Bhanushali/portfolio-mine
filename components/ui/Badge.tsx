@@ -8,24 +8,23 @@ function cn(...inputs: ClassValue[]) {
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: "default" | "blue" | "violet" | "slate" | "emerald" | "outline";
+  variant?: "default" | "coral" | "ultramarine" | "emerald" | "outline";
   className?: string;
 }
 
 export function Badge({ children, variant = "default", className }: BadgeProps) {
   const variants = {
-    default: "bg-zinc-100 dark:bg-[#1a2234] text-zinc-700 dark:text-slate-200 border border-zinc-200/80 dark:border-[#2a364d]",
-    blue: "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 border border-blue-200/60 dark:border-blue-700/60",
-    violet: "bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-700/60",
-    slate: "bg-zinc-100 dark:bg-[#151b28] text-zinc-600 dark:text-slate-300 border border-zinc-200 dark:border-[#263044]",
-    emerald: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-700/60",
-    outline: "border border-zinc-300 dark:border-[#263044] text-zinc-700 dark:text-slate-300 bg-transparent",
+    default: "bg-paper-tint text-ink border border-ink/25",
+    coral: "bg-coral/15 text-coral-dark border border-coral/40",
+    ultramarine: "bg-ultramarine/10 text-ultramarine border border-ultramarine/30",
+    emerald: "bg-emerald-100 text-emerald-800 border border-emerald-300",
+    outline: "bg-transparent text-ink border border-ink",
   };
 
   return (
     <span
       className={cn(
-        "px-2.5 py-0.5 rounded-full text-[11px] font-mono tracking-tight inline-flex items-center gap-1.5 transition-colors",
+        "px-2.5 py-0.5 rounded-sm text-[11px] font-mono tracking-tight inline-flex items-center gap-1.5 font-bold uppercase",
         variants[variant],
         className
       )}
@@ -39,7 +38,7 @@ interface SectionHeaderProps {
   tag?: string;
   title: string;
   subtitle?: string;
-  align?: "left" | "center";
+  accent?: "coral" | "ultramarine";
   className?: string;
 }
 
@@ -47,30 +46,39 @@ export function SectionHeader({
   tag,
   title,
   subtitle,
-  align = "left",
+  accent = "ultramarine",
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "mb-12 md:mb-16",
-        align === "center" ? "text-center mx-auto" : "text-left",
+        "flex flex-col md:flex-row md:items-end justify-between pb-8 mb-12 border-b-2 border-ink gap-4",
         className
       )}
     >
-      {tag && (
-        <div className="inline-flex items-center gap-2 mb-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 dark:bg-sky-400" />
-          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-sky-300 font-semibold">
-            {tag}
-          </span>
-        </div>
-      )}
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
-        {title}
-      </h2>
+      <div>
+        {tag && (
+          <div
+            className={cn(
+              "font-mono text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2",
+              accent === "coral" ? "text-coral" : "text-ultramarine"
+            )}
+          >
+            <span
+              className={cn(
+                "w-3 h-3 inline-block",
+                accent === "coral" ? "bg-coral" : "bg-ultramarine"
+              )}
+            />
+            <span>{tag}</span>
+          </div>
+        )}
+        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tighter text-ink leading-[0.95]">
+          {title}
+        </h2>
+      </div>
       {subtitle && (
-        <p className="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-slate-300 max-w-xl leading-relaxed">
+        <p className="font-mono text-xs text-ink-muted max-w-md leading-relaxed md:text-right">
           {subtitle}
         </p>
       )}
