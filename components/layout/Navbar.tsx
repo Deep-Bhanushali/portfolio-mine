@@ -7,9 +7,10 @@ import { ArrowRight, Menu, X } from "lucide-react";
 const navItems = [
   { num: "01.", label: "Work", href: "#projects", accent: "text-coral" },
   { num: "02.", label: "About", href: "#about", accent: "text-ultramarine" },
-  { num: "03.", label: "Stack", href: "#skills", accent: "text-coral" },
-  { num: "04.", label: "Experience", href: "#experience", accent: "text-ultramarine" },
-  { num: "05.", label: "Contact", href: "#contact", accent: "text-coral" },
+  { num: "03.", label: "Experience", href: "#experience", accent: "text-coral" },
+  { num: "04.", label: "Stack", href: "#skills", accent: "text-ultramarine" },
+  { num: "05.", label: "Certifications", href: "#certifications", accent: "text-coral" },
+  { num: "06.", label: "Contact", href: "#contact", accent: "text-ultramarine" },
 ];
 
 export function Navbar() {
@@ -44,13 +45,13 @@ export function Navbar() {
             Available for full-stack roles &amp; select contracts
           </span>
           <span className="text-ink/40">|</span>
-          <span className="text-ink/60">Vol. 03 — Editorial Engineering Portfolio</span>
+          <span className="text-ink/60">Software Engineering Portfolio</span>
         </div>
         <div className="flex items-center gap-4 lg:gap-6">
           <span className="text-ink/70">Vadodara, IN (IST · {currentTime})</span>
           <span className="text-ink/40 hidden xl:inline">|</span>
           <span className="font-bold text-coral hidden xl:inline">
-            Core Stack: TypeScript / Next.js / PostgreSQL / AI
+            Core Stack: TypeScript / React / Next.js / Node.js
           </span>
         </div>
       </div>

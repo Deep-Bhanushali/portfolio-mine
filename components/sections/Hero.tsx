@@ -39,17 +39,6 @@ export function Hero() {
           {/* Halftone Texture Overlay */}
           <div className="absolute inset-0 halftone-overlay opacity-30 pointer-events-none" />
 
-          {/* Ultramarine Circular Stamp Accent */}
-          <div className="hidden sm:flex absolute top-6 right-6 lg:right-8 w-24 h-24 lg:w-28 lg:h-28 bg-ultramarine rounded-full border-2 border-ink items-center justify-center shadow-[4px_4px_0px_0px_#171719] z-20 stamp-rotate hover:rotate-0 transition-transform duration-300">
-            <div className="text-center font-mono text-[10px] font-bold text-white uppercase leading-tight tracking-wider">
-              100%
-              <br />
-              VERIFIED
-              <br />
-              CODE
-            </div>
-          </div>
-
           {/* Subtle Graphic Watermark */}
           <svg
             className="absolute -bottom-10 -left-10 w-44 h-44 opacity-20 text-paper pointer-events-none"
@@ -121,10 +110,6 @@ export function Hero() {
 
             {/* Right Column: Stylized 3D Developer Portrait */}
             <div className="lg:col-span-5 min-w-0 relative flex justify-center items-end self-end pt-2 lg:pt-4">
-              <div className="hidden sm:block absolute -top-3 right-2 lg:right-4 bg-paper/95 text-ink border-2 border-ink px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider rounded-md shadow-[3px_3px_0px_0px_#171719] z-20">
-                FIG. 01 — ARCHITECT IN SITU
-              </div>
-
               <div className="relative z-10 w-full max-w-[360px] lg:max-w-[390px] group">
                 <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-paper-tint shadow-[6px_6px_0px_0px_#171719]">
                   <img
@@ -132,10 +117,6 @@ export function Hero() {
                     alt="Deep Bhanushali — Full-Stack Engineer stylized 3D portrait"
                     className="w-full h-auto object-cover object-top scale-[1.02] group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute bottom-0 inset-x-0 bg-ink/90 backdrop-blur-sm text-paper px-4 py-2 border-t-2 border-ink flex justify-between items-center font-mono text-[11px]">
-                    <span className="font-bold tracking-wider">PORTRAIT: DEEP B.</span>
-                    <span className="text-coral font-bold uppercase">VADODARA · IN</span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -143,30 +124,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Editorial Hero Bottom Marquee */}
-      <div className="border-t-2 border-ink bg-paper py-3 overflow-hidden">
-        <div className="animate-marquee font-mono text-xs uppercase tracking-wider text-ink/80 whitespace-nowrap">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-6 pr-6 shrink-0" aria-hidden={dup === 1}>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-coral rounded-full shrink-0" />
-                Operational Dashboards
-              </span>
-              <span className="text-ink/30">•</span>
-              <span>PostgreSQL &amp; Drizzle ORM</span>
-              <span className="text-ink/30">•</span>
-              <span className="text-ink font-bold">Agentic QA (Proposal.biz)</span>
-              <span className="text-ink/30">•</span>
-              <span>Next.js &amp; TypeScript</span>
-              <span className="text-ink/30">•</span>
-              <span className="text-ultramarine font-bold">Redis &amp; MongoDB</span>
-              <span className="text-ink/30">•</span>
-              <span>Vitest · Playwright · Sentry</span>
-              <span className="text-ink/30">•</span>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
