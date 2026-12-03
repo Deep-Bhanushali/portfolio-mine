@@ -117,6 +117,10 @@ export function Hero() {
                     alt="Deep Bhanushali — Full-Stack Engineer stylized 3D portrait"
                     className="w-full h-auto object-cover object-top scale-[1.02] group-hover:scale-105 transition-transform duration-500"
                   />
+                  <div className="absolute bottom-0 inset-x-0 bg-ink/90 backdrop-blur-sm text-paper px-4 py-2 border-t-2 border-ink flex justify-between items-center font-mono text-[11px]">
+                    <span className="font-bold tracking-wider">PORTRAIT: DEEP B.</span>
+                    <span className="text-coral font-bold uppercase">VADODARA · IN</span>
+                  </div>
                 </div>
               </div>
             </div>
