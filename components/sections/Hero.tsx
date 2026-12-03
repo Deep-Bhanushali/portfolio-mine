@@ -113,7 +113,7 @@ export function Hero() {
               <div className="relative z-10 w-full max-w-[360px] lg:max-w-[390px] group">
                 <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-paper-tint shadow-[6px_6px_0px_0px_#171719]">
                   <img
-                    src="/images/hero-portrait.jpg"
+                    src="/images/hero-portrait.png"
                     alt="Deep Bhanushali — Full-Stack Engineer stylized 3D portrait"
                     className="w-full h-auto object-cover object-top scale-[1.02] group-hover:scale-105 transition-transform duration-500"
                   />
